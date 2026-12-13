@@ -131,6 +131,9 @@ function connect() {
   });
 }
 
+function resetErr() {
+  if (confirm('Gasflasche aufgedreht? Störung 517 zurücksetzen (Versuch)? Die Heizung versucht danach erneut zu zünden.')) send('reset=1');
+}
 function send(cmd) {
   if (!cl || !cl.connected) { $('msg').textContent = 'Nicht mit dem Server verbunden.'; return false; }
   cl.publish(cfg.b + '/set', cmd, { qos: 1 });
@@ -146,7 +149,8 @@ function render() {
   $('tw').textContent = num(h.tw) + ' °C';
   const stt = h.st === 0 ? 'aus' : h.st === 1 ? 'Warnung' : h.st === 4 ? 'Start/Abkühlen' : h.st >= 5 ? 'in Betrieb' : '?';
   $('hinfo').innerHTML = !h.ok ? '<span class="bad">Kein Kontakt zum CP Plus.</span>'
-    : 'Heizung ' + stt + (h.err ? ' · <span class="bad">Fehler ' + Number(h.err) + '</span>' : '') + (h.pend ? ' · Änderung wird übertragen …' : '');
+    : 'Heizung ' + stt + (h.err ? ' · <span class="bad">Störung ' + ((h.err >> 8) * 100 + (h.err & 255)) + '</span>'
+        + (h.err === 1297 ? ' <button class="sec" onclick="resetErr()">Störung zurücksetzen</button>' : '') : '') + (h.pend ? ' · Änderung wird übertragen …' : '');
   if (!dirty) {
     $('sT').value = String(h.sr ? Math.round(h.sr) : 0);
     $('sM').value = h.m === 10 ? 'high' : h.m === 11 ? 'boost' : 'eco';
