@@ -30,12 +30,13 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 #car{width:100%;max-width:520px;display:block;margin:0 auto;color:var(--fg,var(--ink))}
 .ctr{text-align:center}.ctr .btns{justify-content:center}
 .ast{font-size:30px;font-weight:700;margin:2px 0}
+#msg:empty{min-height:0;margin:0}
 </style>
 </head>
 <body>
 <nav><b>Womo</b></nav>
 <main>
-<svg id=car viewBox="54 0 404 600">
+<svg id=car viewBox="54 0 404 588">
 <text x=250 y=24 text-anchor=middle font-size=13 fill=currentColor opacity=.6>▲ Fahrtrichtung</text>
 <rect x=114 y=110 width=16 height=60 rx=4 fill=currentColor opacity=.85 /><rect x=370 y=110 width=16 height=60 rx=4 fill=currentColor opacity=.85 />
 <rect x=114 y=450 width=16 height=60 rx=4 fill=currentColor opacity=.85 /><rect x=370 y=450 width=16 height=60 rx=4 fill=currentColor opacity=.85 />
@@ -45,9 +46,17 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <circle cx=420 cy=48 r=15 fill=none stroke=currentColor stroke-width=7 stroke-dasharray="4.7 3.2" opacity=.8 />
 <circle cx=420 cy=48 r=11 fill=none stroke=currentColor stroke-width=3 opacity=.8 />
 <text x=420 y=84 text-anchor=middle font-size=10 fill=currentColor opacity=.7>Einstellungen</text></g>
-<g class=ck onclick="openErr()"><rect id=ebox x=160 y=396 width=180 height=32 rx=8 fill=none stroke=currentColor stroke-width=2.5 opacity=.9 />
-<text id=etx x=250 y=418 text-anchor=middle font-size=16 fill=currentColor>–</text></g>
-<g class=ck onclick=""><rect x=150 y=436 width=40 height=104 fill=transparent />
+<g id=pers style="display:none"><circle cx=165 cy=70 r=8 fill=currentColor />
+<path d="M165 81 v23 M151 87 l14 5 l14 -5 M165 104 l-9 18 M165 104 l9 18" fill=none stroke=currentColor stroke-width=5 stroke-linecap=round stroke-linejoin=round />
+<text id=pcm x=165 y=142 text-anchor=middle font-size=14 font-weight=700 fill=currentColor></text></g>
+<g id=shk style="display:none" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round>
+<rect x=320 y=82 width=30 height=17 rx=3 /><path d="M320 89 h30" stroke-width=2 />
+<circle cx=327 cy=102 r=4 fill=currentColor /><circle cx=343 cy=102 r=4 fill=currentColor />
+<path d="M313 80 q-5 11 0 22 M306 76 q-7 15 0 30 M357 80 q5 11 0 22 M364 76 q7 15 0 30" stroke-width=2.5 /></g>
+<g class=ck onclick="openErr()"><rect id=ebox x=200 y=393 width=160 height=29 rx=8 fill=none stroke=currentColor stroke-width=2.5 opacity=.9 />
+<text id=etx x=280 y=413 text-anchor=middle font-size=15 fill=currentColor>–</text></g>
+<text id=hinfo x=280 y=440 text-anchor=middle font-size=13 fill=currentColor opacity=.8></text>
+<g transform="translate(0 14)"><g class=ck onclick=""><rect x=150 y=436 width=40 height=104 fill=transparent />
 <rect x=164 y=440 width=12 height=7 rx=2 fill=currentColor opacity=.8 />
 <rect x=158 y=447 width=24 height=44 rx=7 fill=none stroke=currentColor stroke-width=2 />
 <rect id=gfill x=160 y=489 width=20 height=0 rx=5 fill=currentColor opacity=.45 />
@@ -63,18 +72,19 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <text id=st x=280 y=532 text-anchor=middle font-size=14 class=sv fill=currentColor>–</text></g>
 <g class=ck onclick="chooseM()"><rect x=312 y=436 width=50 height=104 fill=transparent />
 <g transform="translate(336 464)" fill=currentColor opacity=.8><ellipse rx=5 ry=11 cy=-11 /><ellipse rx=5 ry=11 cy=-11 transform="rotate(120)" /><ellipse rx=5 ry=11 cy=-11 transform="rotate(240)" /><circle r=3.5 /></g>
-<text id=sm x=336 y=512 text-anchor=middle font-size=15 class=sv fill=currentColor>–</text></g>
-<text id=vb x=250 y=566 text-anchor=middle font-size=15 fill=currentColor>Bordnetz – V</text>
+<text id=sm x=336 y=512 text-anchor=middle font-size=15 class=sv fill=currentColor>–</text></g></g>
+<text id=vb x=250 y=570 text-anchor=middle font-size=15 fill=currentColor>Bordnetz – V</text>
 <g class=ck onclick="request()"><rect x=175 y=258 width=150 height=48 rx=12 fill=none stroke=var(--acc) stroke-width=2.5 />
 <text x=250 y=289 text-anchor=middle font-size=18 font-weight=700 fill=var(--acc)>Abfragen</text></g>
 <circle id=dot cx=196 cy=334 r=6 fill=var(--mut) /><text id=age x=208 y=339 font-size=14 fill=currentColor>–</text>
 <text id=conn x=250 y=362 text-anchor=middle font-size=12 fill=currentColor opacity=.7>nicht verbunden</text>
 </svg>
-<div class="mut ctr" id=hinfo></div><div class="mut ctr" id=msg></div>
+<div class="mut ctr" id=msg></div>
 <div class="card ctr"><h2>Diebstahlalarm</h2>
 <div class=ast id=as>–</div><div class=mut id=ainfo></div>
 <div class=btns><button class=sec data-a=auto onclick="tx('a=auto')">Automatik</button><button class=sec data-a=on onclick="tx('a=on')">Scharf</button><button class=sec data-a=off onclick="tx('a=off')">Aus</button></div>
 <div class=mut style="margin-top:8px" id=phones></div></div>
+<p class="mut ctr">Seite 4.6 · 14.12.2026</p>
 </main>
 <div class=ov id=ovC><div class=ovb><b id=cT></b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div class=ch id=cB></div></div></div></div>
 <div class=ov id=ovE><div class=ovb><b>Störung</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card>
@@ -121,12 +131,15 @@ function renderS(){if(!S)return;const h=S.h||{},g=S.g||{},a=S.a||{};
  $('vb').textContent='Bordnetz '+(S.v==null?'–':Number(S.v).toFixed(1).replace('.',','))+' V';
  const eb=$('ebox'),et=$('etx');
  if(h.cp===0||!h.ok){['tw','tr','sw','st','sm'].forEach(i=>$(i).textContent='–');eb.style.stroke='var(--mut)';et.textContent='keine Heizungsdaten';
-  $('hinfo').textContent=h.cp===0?'Kein Kontakt zum CP Plus (LIN).':'warte auf Heizungsdaten …'}
+  $('hinfo').textContent=h.cp===0?'kein Kontakt zum CP Plus':'warte auf Heizungsdaten …'}
  else{const c=cur(h);
   $('tw').textContent=h.tw==null?'–':h.tw+' °C';$('tr').textContent=h.tr==null?'–':Number(h.tr).toFixed(1).replace('.',',')+' °C';
   let [v,gy]=shown('w',c);sv('sw',WAT[v]||v,gy);[v,gy]=shown('t',c);sv('st',v==0?'Aus':v+' °C',gy);[v,gy]=shown('m',c);sv('sm',MODE[v]||v,gy);
   const ec=curErr();eb.style.stroke=ec?'var(--bad)':'var(--ok)';et.textContent=ec?(TERR[ec]&&TERR[ec][0]=='W'?'Warnung ':'Störung ')+errCode(ec):'kein Fehler';
-  $('hinfo').textContent='Heizung '+hstt(h)+(h.pend?' · Änderung wird übertragen …':'')}
+  $('hinfo').textContent=h.pend?'Änderung wird übertragen …':'Heizung '+hstt(h)}
+ const col=a.s>=1?'var(--bad)':'var(--ok)',pe=$('pers'),sk=$('shk');   // rot, wenn scharf
+ pe.style.display=a.pr?'':'none';pe.style.color=col;$('pcm').textContent=a.cm?(a.cm/100).toFixed(1).replace('.',',')+' m':'';
+ sk.style.display=a.sh?'':'none';sk.style.color=col;
  $('as').textContent=AS[a.s]||'–';$('as').className='ast '+(a.s==3?'bad':a.s==2?'warn':a.s==1?'ok':'');
  $('ainfo').textContent='Betriebsart '+(AM[a.m]||'–')+(a.since!=null?' · seit '+ago(a.since):'')+(a.r?' · '+a.r:'')+(a.ph?' · Handy in der Nähe':'');
  document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',['auto','on','off'][a.m]===b.dataset.a));
