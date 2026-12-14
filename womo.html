@@ -46,6 +46,10 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <circle cx=420 cy=48 r=15 fill=none stroke=currentColor stroke-width=7 stroke-dasharray="4.7 3.2" opacity=.8 />
 <circle cx=420 cy=48 r=11 fill=none stroke=currentColor stroke-width=3 opacity=.8 />
 <text x=420 y=84 text-anchor=middle font-size=10 fill=currentColor opacity=.7>Einstellungen</text></g>
+<g id=sol class=ck onclick="openSol()" style="display:none"><rect x=190 y=44 width=120 height=44 fill=transparent />
+<g fill=none stroke=currentColor stroke-width=1.6 opacity=.85><rect x=194 y=50 width=26 height=17 rx=1.5 /><path d="M194 55.7 h26 M194 61.3 h26 M202.7 50 v17 M211.3 50 v17" /></g>
+<text id=sol1 x=225 y=64 font-size=14 font-weight=700 fill=currentColor>–</text>
+<text id=sol2 x=250 y=82 text-anchor=middle font-size=12 fill=currentColor opacity=.75></text></g>
 <g id=pers style="display:none"><circle cx=165 cy=70 r=8 fill=currentColor />
 <path d="M165 81 v23 M151 87 l14 5 l14 -5 M165 104 l-9 18 M165 104 l9 18" fill=none stroke=currentColor stroke-width=5 stroke-linecap=round stroke-linejoin=round />
 <text id=pcm x=165 y=142 text-anchor=middle font-size=14 font-weight=700 fill=currentColor></text></g>
@@ -84,8 +88,9 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <div class=ast id=as>–</div><div class=mut id=ainfo></div>
 <div class=btns><button class=sec data-a=auto onclick="tx('a=auto')">Automatik</button><button class=sec data-a=on onclick="tx('a=on')">Scharf</button><button class=sec data-a=off onclick="tx('a=off')">Aus</button></div>
 <div class=mut style="margin-top:8px" id=phones></div></div>
-<p class="mut ctr">Seite 4.6 · 14.12.2026</p>
+<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 4.8 · 14.12.2026 · <u>neu laden</u></p>
 </main>
+<div class=ov id=ovV><div class=ovb><b>Solar-Laderegler</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card id=vd></div></div></div>
 <div class=ov id=ovC><div class=ovb><b id=cT></b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div class=ch id=cB></div></div></div></div>
 <div class=ov id=ovE><div class=ovb><b>Störung</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card>
 <label for=en>Fehlernummer (wie am CP plus, z. B. 517)</label>
@@ -142,8 +147,19 @@ function renderS(){if(!S)return;const h=S.h||{},g=S.g||{},a=S.a||{};
  sk.style.display=a.sh?'':'none';sk.style.color=col;
  $('as').textContent=AS[a.s]||'–';$('as').className='ast '+(a.s==3?'bad':a.s==2?'warn':a.s==1?'ok':'');
  $('ainfo').textContent='Betriebsart '+(AM[a.m]||'–')+(a.since!=null?' · seit '+ago(a.since):'')+(a.r?' · '+a.r:'')+(a.ph?' · Handy in der Nähe':'');
+ renderSol();
  document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',['auto','on','off'][a.m]===b.dataset.a));
  $('phones').innerHTML=S.phones?(S.phones.length?'Handys: '+S.phones.map(p=>p.n+' <span class='+(p.age>=0&&p.age<180?'ok':'mut')+'>'+(p.age<0?'noch nicht gesehen':'vor '+ago(p.age))+'</span>').join(' · '):'<span class=warn>Noch kein Handy angelernt</span>'):''}
+const VST={0:'aus',1:'Schwachlast',2:'Fehler',3:'Bulk',4:'Absorption',5:'Erhaltung',6:'Lagerung',7:'Ausgleich',245:'startet',247:'Absorption (wiederholt)',252:'extern gesteuert'};
+const VER={2:'Batteriespannung zu hoch',17:'Regler zu heiß',18:'Überstrom',20:'Bulk-Zeit überschritten',21:'Strommessung gestört',26:'Anschlussklemme überhitzt',28:'Leistungsstufe gestört',33:'PV-Spannung zu hoch',34:'PV-Strom zu hoch',38:'PV-Eingang abgeschaltet (Batterie überladen)',39:'PV-Eingang abgeschaltet',65:'Kommunikationswarnung',66:'Gerät inkompatibel',67:'BMS-Verbindung verloren',114:'CPU-Temperatur zu hoch',116:'Kalibrierdaten verloren',117:'Firmware ungültig',119:'Einstellungen verloren'};
+function nf(v,d){return v==null?'–':Number(v).toFixed(d).replace('.',',')}
+function renderSol(){const so=S&&S.s,g=$('sol');if(!so||so.st==null){g.style.display='none';return}g.style.display='';
+ $('sol1').textContent=(so.p==null?'–':so.p)+' W · '+nf(so.i,1)+' A';const e=so.er?' · Fehler '+so.er:'';
+ $('sol2').textContent=(VST[so.st]||('Zustand '+so.st))+e;$('sol2').style.fill=so.er||so.st==2?'var(--bad)':''}
+function openSol(){const so=S&&S.s;if(!so)return;const r=(a,b)=>'<tr><td class=mut style="padding:4px 14px 4px 0">'+a+'</td><td><b>'+b+'</b></td></tr>';
+ $('vd').innerHTML='<table>'+r('Solarleistung',(so.p==null?'–':so.p)+' W')+r('Ladestrom',nf(so.i,1)+' A')+r('Batterie (Regler)',nf(so.v,2)+' V')+
+ r('Ertrag heute',so.y==null?'–':nf(so.y/1000,2)+' kWh')+r('Ladephase',VST[so.st]||so.st)+r('Fehler',so.er?so.er+' – '+(VER[so.er]||'siehe Victron-Fehlercodes'):'kein Fehler')+
+ (so.age!=null?r('Empfangen vor',so.age+' s (Signal '+so.rssi+' dBm)'):'')+'</table>';ov('ovV')}
 function ago(s){return s<0?'nie':s<90?s+' s':s<5400?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+' d'}
 const KEY='womoMqtt';let cl=null,cfg=null,online=null,rq=[];
 function ovHook(id){if(id=='ovS'&&cfg){$('fH').value=cfg.h;$('fPo').value=cfg.po;$('fB').value=cfg.b;$('fU').value=cfg.u;$('fPw').value=cfg.pw}}
