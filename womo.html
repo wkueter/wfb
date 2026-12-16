@@ -88,7 +88,7 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <div class=ast id=as>–</div><div class=mut id=ainfo></div>
 <div class=btns><button class=sec data-a=auto onclick="tx('a=auto')">Automatik</button><button class=sec data-a=on onclick="tx('a=on')">Scharf</button><button class=sec data-a=off onclick="tx('a=off')">Aus</button></div>
 <div class=mut style="margin-top:8px" id=phones></div></div>
-<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.1 · 14.12.2026 · <u>neu laden</u></p>
+<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.7 · 16.12.2026 · <u>neu laden</u></p>
 </main>
 <div class=ov id=ovV><div class=ovb><b>Solar-Laderegler</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card id=vd></div></div></div>
 <div class=ov id=ovC><div class=ovb><b id=cT></b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div class=ch id=cB></div></div></div></div>
@@ -97,6 +97,9 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <div style="display:flex;gap:8px;align-items:center"><button class=sec onclick="step(-1)" style="flex:0 0 56px">▼</button>
 <input id=en type=number inputmode=numeric oninput="showErr()" style="flex:1"><button class=sec onclick="step(1)" style="flex:0 0 56px">▲</button></div>
 <div id=ed style="margin-top:12px"></div></div></div></div>
+<div id=full style="display:none;position:fixed;inset:0;z-index:8;background:var(--bg)">
+<div id=fb style="display:none;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:14px;z-index:1;cursor:pointer"></div>
+<iframe id=fr title="ESP" style="border:0;width:100%;height:100%;display:block"></iframe></div>
 <div class=ov id=ovS><div class=ovb><b>Verbindung einrichten</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card>
 <p class=mut>Die Zugangsdaten bleiben nur in diesem Browser auf diesem Gerät gespeichert.</p>
 <label for=fH>MQTT-Server</label><input id=fH autocomplete=off autocapitalize=off spellcheck=false>
@@ -105,7 +108,7 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <label for=fU>Benutzername</label><input id=fU autocomplete=username autocapitalize=off>
 <label for=fPw>Passwort</label><input id=fPw type=password autocomplete=current-password>
 <div class=btns><button onclick="saveConn()">Speichern und verbinden</button></div>
-<p class=mut>Status kommt nur auf Anfrage („Abfragen“, beim Öffnen und nach jedem Befehl), um Datenvolumen der Womo-SIM zu sparen.</p></div></div></div>
+<p class=mut>Status kommt nur auf Anfrage („Abfragen“, beim Öffnen und nach jedem Befehl), um Datenvolumen der Womo-SIM zu sparen. Ist der ESP im Heim-WLAN, öffnen sich automatisch alle Seiten des ESP.</p></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const TERR={17:['W', 'Sommerbetrieb mit leerem Wasserbehälter', 'Heizung ausschalten und abkühlen lassen, Boiler mit Wasser füllen.'],18:['W', 'Warmlufttemperatur zu hoch: nicht alle Warmluftrohre angeschlossen, Warmluftaustritte oder Umluftansaugung blockiert', 'Prüfen, ob alle 4 Warmluftrohre angeschlossen sind. Austrittsöffnungen kontrollieren. Blockade der Umluftansaugung entfernen.'],21:['W', 'Raumtemperaturfühler oder sein Kabel defekt', 'Fühlerkabel prüfen. Fühlerwiderstand messen (15 °C: 16,2 kΩ, 20 °C: 12,6 kΩ, 25 °C: 10,0 kΩ). Defektes Teil ersetzen.'],24:['W', 'Drohende Unterspannung: Batterie unter 10,4 V', 'Batterie laden.'],29:['W', 'Heizelement FrostControl hat Kurzschluss', 'Stecker des Heizelements an der Steuereinheit abziehen, Heizelement tauschen.'],42:['W', 'Fenster über dem Kamin offen (Fensterschalter)', 'Fenster schließen.'],43:['W', 'Überspannung über 16,4 V', 'Batteriespannung und Spannungsquellen (z. B. Ladegerät) prüfen.'],44:['W', 'Unterspannung: Batterie unter 10,0 V', 'Batterie laden, alte Batterie ggf. ersetzen.'],45:['W', 'Keine 230 V, 230-V-Sicherung defekt oder Überhitzungsschutz ausgelöst', '230 V wiederherstellen, Sicherung erneuern bzw. Überhitzungsschutz zurückstellen (siehe Anleitung Combi).'],112:['E', 'Gasflasche leer', 'Gasflasche wechseln.'],121:['E', 'Gasflasche oder Schnellschlussventil in der Gasleitung zu', 'Gaszufuhr prüfen und Ventile öffnen.'],122:['E', 'Gasdruckregler vereist', 'Reglerheizung (EisEx) verwenden.'],202:['E', 'Zu viel Butan in der Gasflasche', 'Propan verwenden – Butan eignet sich besonders unter 10 °C nicht zum Heizen.'],211:['E', 'Verbrennungsluftzufuhr oder Abgasaustritt verschlossen', 'Öffnungen auf Schneematsch, Eis, Laub usw. prüfen und freimachen.'],212:['E', 'Gasdruckregler defekt', 'Gasdruckregler prüfen bzw. tauschen.'],255:['W', 'Heizung hat keine 12 V oder keine Verbindung zum Bedienteil', '12-V-Versorgung sicherstellen, Verbindung zwischen Heizung und Bedienteil herstellen.'],301:['W', 'Überspannung über 16,4 V', 'Batteriespannung und Spannungsquellen (z. B. Ladegerät) prüfen.'],417:['W', 'Überspannung über 16,4 V', 'Batteriespannung und Spannungsquellen (z. B. Ladegerät) prüfen.'],302:['W', 'Unterspannung: Batterie unter 10,0 V', 'Batterie laden, alte Batterie ggf. ersetzen.'],418:['W', 'Unterspannung: Batterie unter 10,0 V', 'Batterie laden, alte Batterie ggf. ersetzen.'],303:['W', 'Drohende Unterspannung: Batterie unter 10,4 V', 'Batterie laden.'],411:['W', 'Drohende Unterspannung: Batterie unter 10,4 V', 'Batterie laden.'],401:['W', 'Sommerbetrieb mit leerem Wasserbehälter', 'Heizung ausschalten und abkühlen lassen, Boiler mit Wasser füllen.'],402:['W', 'Warmlufttemperatur zu hoch: nicht alle Warmluftrohre angeschlossen, Warmluftaustritte oder Umluftansaugung blockiert', 'Prüfen, ob alle 4 Warmluftrohre angeschlossen sind. Austrittsöffnungen kontrollieren. Blockade der Umluftansaugung entfernen.'],407:['W', 'Keine 230 V oder 230-V-Sicherung defekt', '230 V wiederherstellen bzw. Sicherung erneuern (siehe Anleitung Combi).'],408:['W', 'Keine Gaszufuhr im Mix-Betrieb (elektrisch wird weiter geheizt)', 'Gaszufuhr prüfen, siehe Störung 507.'],412:['W', 'Fenster über dem Kamin offen (Fensterschalter)', 'Fenster schließen.'],507:['E', 'Gasflasche leer', 'Gasflasche wechseln.'],516:['E', 'Gasflasche oder Schnellschlussventil in der Gasleitung zu', 'Gaszufuhr prüfen und Ventile öffnen.'],517:['E', 'Gasdruckregler vereist, zu viel Butan in der Flasche, Verbrennungsluft/Abgasaustritt verschlossen oder Gasdruckregler defekt. (Bei uns auch bei zugedrehter Gasflasche aufgetreten.)', 'Gas prüfen und aufdrehen. EisEx verwenden, Propan statt Butan, Öffnungen außen freimachen, ggf. Gasdruckregler prüfen/tauschen. Danach Störung am CP plus quittieren (Drehknopf).'],607:['E', 'Höchstzahl der Fehlerrücksetzungen erreicht', '15 Minuten warten, dann Störung zurücksetzen.'],621:['E', 'Raumtemperaturfühler oder sein Kabel defekt', 'Fühlerkabel prüfen. Fühlerwiderstand messen (15 °C: 16,2 kΩ, 20 °C: 12,6 kΩ, 25 °C: 10,0 kΩ). Defektes Teil ersetzen.'],624:['E', 'Heizelement FrostControl hat Kurzschluss', 'Stecker des Heizelements an der Steuereinheit abziehen, Heizelement tauschen.'],632:['E', 'Überhitzungsschutz hat ausgelöst', 'Überhitzungsschutz zurückstellen (siehe Anleitung Combi).'],7064:['E', 'Kommunikationsfehler', 'Bedienteil CP plus ausbauen (Drehknopf abziehen, Schraube dahinter lösen). Versorgungsstecker (2-polig) und Buskabel abziehen, 10 s warten, wieder anstecken. Menü Einstellungen – Reset – Reset bestätigen: Anzeige INIT.., Hintergrundbeleuchtung flackert kurz. Bedienteil wieder einbauen.']};
@@ -162,19 +165,71 @@ function openSol(){const so=S&&S.s;if(!so)return;const r=(a,b)=>'<tr><td class=m
  r('Ertrag heute',so.y==null?'–':nf(so.y/1000,2)+' kWh')+r('Ladephase',VST[so.st]||so.st)+r('Fehler',so.er?so.er+' – '+(VER[so.er]||'siehe Victron-Fehlercodes'):'kein Fehler')+
  (so.age!=null?r('Empfangen vor',so.age+' s (Signal '+so.rssi+' dBm)'):'')+'</table>';ov('ovV')}
 function ago(s){return s<0?'nie':s<90?s+' s':s<5400?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+' d'}
+const CID='w'+Math.random().toString(36).slice(2,12);let full=false,fver='',wait={},rid=0,miss=0,curP='/',lastG={},loadN=0;
+const STATIC=['/','/menu','/handys','/kalib','/log','/radar'];
+function rqErr(t){for(const k in wait){clearTimeout(wait[k].t);wait[k].no(new Error(t))}wait={}}
+function tun(m,p,b){return new Promise((ok,no)=>{if(!cl||!cl.connected)return no(new Error('nicht verbunden'));const id=++rid;
+ const w=wait[id]={ok,no,parts:[],n:0,last:Date.now()};
+ const chk=()=>{if(!wait[id])return;const left=w.last+10000-Date.now();if(left>0){w.t=setTimeout(chk,left);return}
+  delete wait[id];no(new Error('keine Antwort'));if(full&&++miss>=3){miss=0;tx('?');leave()}};w.t=setTimeout(chk,10000);
+ cl.publish(cfg.b+'/rq',[id,CID,m,p,b||''].join('\n'),{qos:0})})}
+function onPart(u8){const e=u8.indexOf(10);if(e<0)return;const h=new TextDecoder().decode(u8.subarray(0,e)).split('|'),w=wait[h[0]];if(!w)return;
+ const i=+h[1],n=+h[2];w.last=Date.now();if(!w.parts[i]){w.parts[i]=u8.slice(e+1);w.n++}if(w.n<n)return;
+ clearTimeout(w.t);delete wait[h[0]];miss=0;const a=new Uint8Array(w.parts.reduce((s,x)=>s+x.length,0));let o=0;for(const x of w.parts){a.set(x,o);o+=x.length}
+ const t=new TextDecoder().decode(a),st=+h[3];w.ok({status:st,ok:st>=200&&st<300,type:h[4],text:async()=>t,json:async()=>JSON.parse(t)})}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// fetch() der ESP-Seiten. Laufende Abfragen höchstens jede Sekunde und nur, solange die Seite sichtbar ist.
+// Aufrufe einer inzwischen verlassenen Seite (n) bleiben stehen.
+async function tfetch(n,u,o){if(/^(blob|data|https?):/.test(u))return fetch(u,o);const m=o&&o.method||'GET';
+ if(m=='GET'){const k=u.split('?')[0];while(document.hidden||!full)await sleep(400);const d=(lastG[k]||0)+1000-Date.now();if(d>0)await sleep(d);lastG[k]=Date.now()}
+ if(n!=loadN)return new Promise(()=>{});
+ return tun(m,u,o&&o.body)}
+const BRIDGE=n=>'<script>window.fetch=(u,o)=>parent.tfetch('+n+',u,o);window.go=u=>parent.openP(u);'+
+"document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(h[0]=='/'){e.preventDefault();parent.openP(h)}},true);"+
+"document.addEventListener('submit',e=>{e.preventDefault();parent.openP(e.target.getAttribute('action'),new URLSearchParams(new FormData(e.target)).toString())},true);"+'<\/script>';
+function show(html){$('fr').srcdoc=html}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function frame(title,body,back){return '<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>'+document.querySelector('style').textContent+
+ '</style></head><body><nav><b style="margin-right:auto">'+title+'</b>'+(back?'<a class=back style="border:1px solid var(--acc);border-radius:8px;padding:6px 14px;color:var(--acc);text-decoration:none" href="'+back+'">Zurück</a>':'')+'</nav><main>'+body+'</main></body></html>'}
+function inject(h,n){return h.replace('<head>','<head>'+BRIDGE(n))}
+let fileT='',fileN='';
+async function shareFile(){const f=new File([fileT],fileN,{type:'text/plain'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=fileN;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000)}
+// Seite des ESP öffnen. Feste Seiten bleiben je Firmware im Browser gespeichert, dann geht es sofort.
+async function openP(u,post){const n=++loadN,p=u.split('?')[0];const bar=$('fb');
+ if(p=='/update'||p=='/logout'||p=='/login'){alert('Das geht nur direkt auf der ESP-Seite (Heim-WLAN oder eigenes WLAN des ESP).');loadN--;return}
+ bar.textContent='lädt …';bar.style.display='';
+ try{let t,ty='text/html',st=200;const key='womoPg:'+p;let c=null;
+  if(post==null&&STATIC.includes(p)){try{c=JSON.parse(localStorage.getItem(key))}catch(e){}}
+  if(c&&c.v===fver)t=c.t;
+  else{const r=/^blob:/.test(u)?await fetch(u):await tun(post==null?'GET':'POST',u,post);t=await r.text();ty=r.type&&r.type!='basic'?r.type:'text/plain';st=r.status;
+   if(post==null&&r.ok&&STATIC.includes(p))try{localStorage.setItem(key,JSON.stringify({v:fver,t}))}catch(e){}}
+  if(n!=loadN)return;
+  if(ty.startsWith('text/html')){if(p=='/menu')t=t.replace(/<p class=ctr[^>]*><a href=.logout>.*?<.p>/,'').replace('</main>','<p class=mut style="text-align:center"><a href=# onclick="parent.ov(\'ovS\');return false">Verbindung einrichten</a> · <a href=# onclick="parent.location.replace(parent.location.pathname+\'?v=\'+Date.now());return false">Seite neu laden</a></p></main>');curP=p;show(inject(t,n))}
+  else if(st!=200){show(inject(frame('Fehler','<p>'+esc(t)+'</p>',curP),n))}
+  else{fileT=t;fileN=p=='/kalib.csv'?'gas_kalibrierung.csv':p=='/verlauf.csv'?'gas_verlauf.csv':'womo-protokoll-'+new Date().toISOString().slice(0,10)+'.txt';
+   show(inject(frame(fileN,'<div class=btns><button onclick="parent.shareFile()">Sichern / Teilen</button></div><pre style="white-space:pre-wrap;font-size:12px">'+esc(t)+'</pre>',curP),n))}
+  bar.style.display='none'}
+ catch(e){if(n!=loadN)return;bar.innerHTML='Seite nicht geladen ('+esc(e.message)+') · <u>erneut</u>';bar.onclick=()=>{bar.onclick=null;openP(u,post)}}}
+function leave(){if(!full)return;full=false;loadN++;$('full').style.display='none';$('fr').removeAttribute('srcdoc');render()}
+// Entscheidet nach jedem Status: im Heim-WLAN (S.full) die volle Ansicht, sonst die sparsame
+function decide(){const f=S&&S.full&&online!==false;if(!f){leave();return}if(full&&fver===S.full)return;
+ fver=S.full;full=true;miss=0;$('full').style.display='block';openP('/')}
 const KEY='womoMqtt';let cl=null,cfg=null,online=null,rq=[];
 function ovHook(id){if(id=='ovS'&&cfg){$('fH').value=cfg.h;$('fPo').value=cfg.po;$('fB').value=cfg.b;$('fU').value=cfg.u;$('fPw').value=cfg.pw}}
 function loadC(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function setConn(t){$('conn').textContent=t}
 function dot(){$('dot').style.fill=!cl||!cl.connected?'var(--mut)':online===false?'var(--bad)':online?'var(--ok)':'var(--warn)'}
 function connect(){cfg=loadC();if(!cfg||!cfg.h){setConn('Bitte Verbindung einrichten (Zahnrad).');ov('ovS');return}
- if(cl){cl.end(true);cl=null}setConn('verbinde …');
+ if(cl){cl.end(true);cl=null}rqErr('neue Verbindung');setConn('verbinde …');
  cl=mqtt.connect('wss://'+cfg.h+':'+cfg.po+'/mqtt',{username:cfg.u,password:cfg.pw,clientId:'womo-web-'+Math.random().toString(16).slice(2,10),clean:true,reconnectPeriod:5000,connectTimeout:15000,keepalive:60});
- cl.on('connect',()=>{setConn('mit dem Server verbunden');cl.subscribe([cfg.b+'/st',cfg.b+'/on'],{qos:1});request();dot()});
- cl.on('reconnect',()=>{setConn('verbinde erneut …');dot()});cl.on('close',dot);
+ cl.on('connect',()=>{setConn('mit dem Server verbunden');cl.subscribe([cfg.b+'/st',cfg.b+'/on'],{qos:1});cl.subscribe(cfg.b+'/rs/'+CID,{qos:0});request();dot()});
+ cl.on('reconnect',()=>{setConn('verbinde erneut …');dot()});cl.on('close',()=>{rqErr('Verbindung getrennt');dot()});
  cl.on('error',e=>{setConn('Fehler: '+(e&&e.message?e.message:e));dot()});
- cl.on('message',(topic,payload)=>{const t=payload.toString();if(topic===cfg.b+'/on'){online=t==='1';dot();tick();return}
-  try{S=JSON.parse(t);render();if($('msg').textContent.startsWith('Status angefordert'))$('msg').textContent=''}catch(e){}})}
+ cl.on('message',(topic,payload)=>{if(topic===cfg.b+'/rs/'+CID){onPart(payload);return}
+  const t=payload.toString();if(topic===cfg.b+'/on'){online=t==='1';dot();tick();if(S)decide();return}
+  try{S=JSON.parse(t);render();decide();if($('msg').textContent.startsWith('Status angefordert'))$('msg').textContent=''}catch(e){}})}
 function tx(c){if(!cl||!cl.connected){$('msg').textContent='Nicht mit dem Server verbunden.';return false}cl.publish(cfg.b+'/set',c,{qos:1});return true}
 function request(){if(tx('?'))$('msg').textContent='Status angefordert …'}
 // nach einer Änderung: die Heizung braucht 15–45 s, dann den Status zweimal nachfragen
