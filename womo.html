@@ -21,27 +21,30 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}#msg{min-height:18px;margin-top:8px}
 
+:root{--dh:100vh}@supports(height:100dvh){:root{--dh:100dvh}}
+html.rot{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0;overflow:auto;overscroll-behavior:contain}html.rot body.ovo{overflow:hidden}
 .ck{cursor:pointer}.sv{font-weight:700}.pd{fill:var(--mut)!important}
 .ov{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:9}
 .ovb{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0}
 .ovb b{margin-right:auto}.ovm{max-width:760px;margin:0 auto;padding:10px 14px 40px}
 .ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.ch button{font-size:17px}
 #en{font-size:22px;text-align:center}
-#car{width:100%;max-width:520px;display:block;margin:0 auto;color:var(--fg,var(--ink))}
-.ctr{text-align:center}.ctr .btns{justify-content:center}
-.ast{font-size:30px;font-weight:700;margin:2px 0}
+#car{width:100%;max-width:520px;max-height:max(400px,calc(var(--dh) - 150px));display:block;margin:0 auto;color:var(--fg,var(--ink))}
+:root{--run:#f97316}.ctr{text-align:center}.ctr .btns{justify-content:center}
+body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
+.al{margin-top:4px}.al .btns{margin-top:6px}
 #msg:empty{min-height:0;margin:0}
 </style>
 </head>
 <body>
-<nav><b>Womo</b></nav>
 <main>
-<svg id=car viewBox="54 0 404 588">
+<svg id=car viewBox="54 11 404 572">
 <text x=250 y=24 text-anchor=middle font-size=13 fill=currentColor opacity=.6>▲ Fahrtrichtung</text>
 <rect x=114 y=110 width=16 height=60 rx=4 fill=currentColor opacity=.85 /><rect x=370 y=110 width=16 height=60 rx=4 fill=currentColor opacity=.85 />
 <rect x=114 y=450 width=16 height=60 rx=4 fill=currentColor opacity=.85 /><rect x=370 y=450 width=16 height=60 rx=4 fill=currentColor opacity=.85 />
 <rect x=130 y=40 width=240 height=540 rx=36 fill=none stroke=currentColor stroke-width=3 />
-<path d="M145 190 Q250 170 355 190" fill=none stroke=currentColor stroke-width=2 opacity=.5 />
+<path d="M145 175 Q250 155 355 175" fill=none stroke=currentColor stroke-width=2 opacity=.5 />
+<text id=as x=250 y=198 text-anchor=middle font-size=27 font-weight=700 fill=currentColor>–</text>
 <g class=ck onclick="ov('ovS')"><rect x=388 y=22 width=64 height=70 fill=transparent />
 <circle cx=420 cy=48 r=15 fill=none stroke=currentColor stroke-width=7 stroke-dasharray="4.7 3.2" opacity=.8 />
 <circle cx=420 cy=48 r=11 fill=none stroke=currentColor stroke-width=3 opacity=.8 />
@@ -57,6 +60,8 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <rect x=320 y=82 width=30 height=17 rx=3 /><path d="M320 89 h30" stroke-width=2 />
 <circle cx=327 cy=102 r=4 fill=currentColor /><circle cx=343 cy=102 r=4 fill=currentColor />
 <path d="M313 80 q-5 11 0 22 M306 76 q-7 15 0 30 M357 80 q5 11 0 22 M364 76 q7 15 0 30" stroke-width=2.5 /></g>
+<g id=cpk class=ck onclick="cpAsk()" style="display:none"><rect id=cpb x=142 y=393 width=50 height=29 rx=8 fill=transparent stroke=currentColor stroke-width=2.5 />
+<path id=cps d="M162.4 402.6 a7.2 7.2 0 1 0 9.2 0 M167 399 v8" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round /></g>
 <g class=ck onclick="openErr()"><rect id=ebox x=200 y=393 width=160 height=29 rx=8 fill=none stroke=currentColor stroke-width=2.5 opacity=.9 />
 <text id=etx x=280 y=413 text-anchor=middle font-size=15 fill=currentColor>–</text></g>
 <text id=hinfo x=280 y=440 text-anchor=middle font-size=13 fill=currentColor opacity=.8></text>
@@ -84,11 +89,10 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 <text id=conn x=250 y=362 text-anchor=middle font-size=12 fill=currentColor opacity=.7>nicht verbunden</text>
 </svg>
 <div class="mut ctr" id=msg></div>
-<div class="card ctr"><h2>Diebstahlalarm</h2>
-<div class=ast id=as>–</div><div class=mut id=ainfo></div>
+<div class="al ctr"><div class=mut id=ainfo></div>
 <div class=btns><button class=sec data-a=auto onclick="tx('a=auto')">Automatik</button><button class=sec data-a=on onclick="tx('a=on')">Scharf</button><button class=sec data-a=off onclick="tx('a=off')">Aus</button></div>
-<div class=mut style="margin-top:8px" id=phones></div></div>
-<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.13 · 17.12.2026 · <u>neu laden</u></p>
+<div class=mut style="margin-top:6px" id=phones></div></div>
+<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.23 · 20.12.2026 · <u>neu laden</u></p>
 </main>
 <div class=ov id=ovV><div class=ovb><b>Solar-Laderegler</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card id=vd></div></div></div>
 <div class=ov id=ovC><div class=ovb><b id=cT></b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div class=ch id=cB></div></div></div></div>
@@ -116,7 +120,14 @@ function errCode(c){const e=TERR[c];return (e?e[0]:'E')+' '+c+' H'}
 const $=id=>document.getElementById(id);let S=null,pend={};
 const MODE={eco:'Eco',high:'High',boost:'Boost'},WAT={0:'Aus',40:'Eco 40 °C',60:'Heiß 60 °C',200:'Boost'};
 const AS=['unscharf','scharf','Prüfung','ALARM'],AM=['Automatik','Scharf','Aus'];
-function ov(id){document.querySelectorAll('.ov').forEach(o=>o.style.display='none');if(id){$(id).style.display='block';window.scrollTo(0,0)}ovHook(id)}
+// Handy gekippt: Seiteninhalt zurückdrehen, er bleibt hochkant (Handys drehen die Seite sonst mit). Nur oberste Seite, nicht im Rahmen.
+function rotFix(){if(window.top!==window)return;const a=((window.orientation!=null?window.orientation:(screen.orientation||{}).angle||0)+360)%360,
+ on=(a==90||a==270)&&Math.min(screen.width,screen.height)<600&&innerWidth>innerHeight,r=document.documentElement,b=document.body.style;
+ r.classList.toggle('rot',on);if(!on){r.style.removeProperty('--dh');b.width=b.height=b.transform='';return}
+ const w=innerWidth,h=innerHeight;r.style.setProperty('--dh',w+'px');b.width=h+'px';b.height=w+'px';
+ b.transform=a==90?'translateY('+h+'px) rotate(-90deg)':'translateX('+w+'px) rotate(90deg)'}
+['resize','orientationchange'].forEach(e=>addEventListener(e,()=>{rotFix();setTimeout(rotFix,300)}));rotFix();
+function ov(id){document.body.classList.toggle('ovo',!!id);document.body.scrollTop=0;document.querySelectorAll('.ov').forEach(o=>o.style.display='none');if(id){$(id).style.display='block';window.scrollTo(0,0)}ovHook(id)}
 function cur(h){return {t:h.sr==null?0:Math.round(h.sr),m:h.m==10?'high':h.m==11?'boost':'eco',w:h.sw>=200?200:h.sw>=60?60:h.sw>=40?40:0}}
 function setV(k,v){ov();if(tx(k+'='+v)===false)return;pend[k]={v:v,ts:Date.now()};afterSet();render()}
 function choose(title,opts,k){$('cT').textContent=title;$('cB').innerHTML=opts.map(o=>'<button class=sec onclick="setV(\''+k+'\',\''+o[0]+'\')">'+o[1]+'</button>').join('');ov('ovC')}
@@ -133,22 +144,35 @@ function showErr(){const c=parseInt($('en').value);if(!c){$('ed').innerHTML='<sp
  $('ed').innerHTML='<div style="font-size:26px;font-weight:700">'+errCode(c)+'</div>'+(c==curErr()?'<div class=bad>liegt gerade an</div>':'')+
  (e?'<p><b>'+(e[0]=='W'?'Warnung':'Störung')+':</b> '+e[1]+'</p><p><b>Abhilfe:</b> '+e[2]+'</p><p class=mut>Hilft das nicht: Truma Service. Nach der Fehlersuchanleitung des CP plus.</p>'
  :'<p>Dieser Code steht nicht in der Fehlersuchanleitung des CP plus. Bitte Truma Service fragen.</p>')}
+// Taster des CP plus: grün = an, grau = aus, rot = Fehler, orange = Vorgang läuft (gesperrt)
+let cpP=0;const KO=['','Einschalten läuft …','Ausschalten läuft …','Quittieren läuft …'];
+function renderCp(){const h=S&&S.h;if(!h||h.ko==null){$('cpk').style.display='none';return}$('cpk').style.display='';
+ if(cpP&&(h.ko>0||Date.now()-cpP>8000))cpP=0;const run=h.ko>0||cpP;
+ $('cpk').style.color=run?'var(--run)':h.cp!==1?'var(--mut)':curErr()?'var(--bad)':'var(--ok)';$('cpk').style.opacity=cpFresh()?1:.45;return run}
+function cpDo(v){ov();cpP=Date.now();if(tx('cp='+v)===false)cpP=0;else cpSent();render()}
+function cpQ(t,o){$('cT').textContent=t;$('cB').innerHTML='<div style="grid-column:1/-1;display:grid;gap:12px">'+o.map(x=>'<button class=sec onclick="'+(x[0]?"cpDo('"+x[0]+"')":'ov()')+'">'+x[1]+'</button>').join('')+'</div>';ov('ovC')}
+async function cpAsk(){if(!S||!S.h||S.h.ko>0||cpP)return;if(!cpFresh()&&!await cpGet())return;const h=S.h;if(h.ko>0)return;
+ if(h.cp===-1){$('msg').textContent='Zustand des CP plus noch unbekannt, bitte kurz warten.';return}
+ if(h.cp===0)cpQ('Heizung einschalten?',[['1','Einschalten'],['','Abbrechen']]);
+ else if(curErr())cpQ('Störung '+errCode(curErr()),[['q','Fehler quittieren'],['0','Heizung ausschalten'],['','Abbrechen']]);
+ else cpQ('Heizung ausschalten?',[['0','Ausschalten'],['','Abbrechen']])}
 function hstt(h){return h.st===0?'aus':h.st===1?'Warnung':h.st===4?'Start/Abkühlen':h.st>=5?'in Betrieb':'?'}
 function renderS(){if(!S)return;const h=S.h||{},g=S.g||{},a=S.a||{};
  $('gp').textContent=g.p==null?'–':Math.round(g.p)+' %';const gh=g.p==null?0:Math.max(0,Math.min(100,g.p))*0.4;$('gfill').setAttribute('height',gh);$('gfill').setAttribute('y',489-gh);
  $('vb').textContent='Bordnetz '+(S.v==null?'–':Number(S.v).toFixed(1).replace('.',','))+' V';
  const eb=$('ebox'),et=$('etx');
  if(h.cp===0||!h.ok){['tw','tr','sw','st','sm'].forEach(i=>$(i).textContent='–');eb.style.stroke='var(--mut)';et.textContent='keine Heizungsdaten';
-  $('hinfo').textContent=h.cp===0?'kein Kontakt zum CP Plus':'warte auf Heizungsdaten …'}
+  $('hinfo').textContent=h.cp===0?'CP plus aus':'warte auf Heizungsdaten …'}
  else{const c=cur(h);
   $('tw').textContent=h.tw==null?'–':h.tw+' °C';$('tr').textContent=h.tr==null?'–':Number(h.tr).toFixed(1).replace('.',',')+' °C';
   let [v,gy]=shown('w',c);sv('sw',WAT[v]||v,gy);[v,gy]=shown('t',c);sv('st',v==0?'Aus':v+' °C',gy);[v,gy]=shown('m',c);sv('sm',MODE[v]||v,gy);
   const ec=curErr();eb.style.stroke=ec?'var(--bad)':'var(--ok)';et.textContent=ec?(TERR[ec]&&TERR[ec][0]=='W'?'Warnung ':'Störung ')+errCode(ec):'kein Fehler';
   $('hinfo').textContent=h.pend?'Änderung wird übertragen …':'Heizung '+hstt(h)}
+ if(renderCp())$('hinfo').textContent=KO[h.ko]||'Befehl gesendet …';else if(h.km)$('hinfo').textContent=h.km;
  const col=a.s>=1?'var(--bad)':'var(--ok)',pe=$('pers'),sk=$('shk');   // rot, wenn scharf
  pe.style.display=a.pr?'':'none';pe.style.color=col;$('pcm').textContent=a.cm?(a.cm/100).toFixed(1).replace('.',',')+' m':'';
  sk.style.display=a.sh?'':'none';sk.style.color=col;
- $('as').textContent=AS[a.s]||'–';$('as').className='ast '+(a.s==3?'bad':a.s==2?'warn':a.s==1?'ok':'');
+ $('as').textContent=AS[a.s]||'–';$('as').style.fill=a.s==3?'var(--bad)':a.s==2?'var(--warn)':a.s==1?'var(--ok)':'';
  $('as').style.cursor=a.s==3?'pointer':'';$('as').onclick=a.s==3?()=>{if(confirm('ALARM zurücksetzen?'))tx('a=reset')}:null;
  $('ainfo').textContent='Betriebsart '+(AM[a.m]||'–')+(a.since!=null?' · seit '+ago(a.since):'')+(a.r?' · '+a.r:'')+(a.ph?' · Handy in der Nähe':'');
  renderSol();
@@ -216,7 +240,7 @@ function leave(){if(!full)return;full=false;loadN++;$('full').style.display='non
 // Entscheidet nach jedem Status: im Heim-WLAN (S.full) die volle Ansicht, sonst die sparsame
 function decide(){const f=S&&S.full&&online!==false;if(!f){leave();return}if(full&&fver===S.full)return;
  fver=S.full;full=true;miss=0;$('full').style.display='block';openP('/')}
-const KEY='womoMqtt';let cl=null,cfg=null,online=null,rq=[];
+const KEY='womoMqtt';let cl=null,cfg=null,online=null,rq=[],stAt=0;
 function ovHook(id){if(id=='ovS'&&cfg){$('fH').value=cfg.h;$('fPo').value=cfg.po;$('fB').value=cfg.b;$('fU').value=cfg.u;$('fPw').value=cfg.pw}}
 function loadC(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function setConn(t){$('conn').textContent=t}
@@ -227,18 +251,24 @@ function connect(){cfg=loadC();if(!cfg||!cfg.h){setConn('Bitte Verbindung einric
  cl.on('connect',()=>{setConn('mit dem Server verbunden');cl.subscribe([cfg.b+'/st',cfg.b+'/on'],{qos:1});cl.subscribe(cfg.b+'/rs/'+CID,{qos:0});request();dot()});
  cl.on('reconnect',()=>{setConn('verbinde erneut …');dot()});cl.on('close',()=>{rqErr('Verbindung getrennt');dot()});
  cl.on('error',e=>{setConn('Fehler: '+(e&&e.message?e.message:e));dot()});
- cl.on('message',(topic,payload)=>{if(topic===cfg.b+'/rs/'+CID){onPart(payload);return}
+ cl.on('message',(topic,payload,pk)=>{if(topic===cfg.b+'/rs/'+CID){onPart(payload);return}
   const t=payload.toString();if(topic===cfg.b+'/on'){online=t==='1';dot();tick();if(S)decide();return}
-  try{S=JSON.parse(t);render();decide();if($('msg').textContent.startsWith('Status angefordert'))$('msg').textContent=''}catch(e){}})}
+  try{S=JSON.parse(t);if(!pk||!pk.retain)stAt=Date.now();render();decide();if($('msg').textContent.startsWith('Status angefordert'))$('msg').textContent=''}catch(e){}})}
 function tx(c){if(!cl||!cl.connected){$('msg').textContent='Nicht mit dem Server verbunden.';return false}cl.publish(cfg.b+'/set',c,{qos:1});return true}
 function request(){if(tx('?'))$('msg').textContent='Status angefordert …'}
 // nach einer Änderung: die Heizung braucht 15–45 s, dann den Status zweimal nachfragen
 function afterSet(){$('msg').textContent='Gesendet – Antwort der Heizung in ca. 15–45 s.';rq.forEach(clearTimeout);rq=[setTimeout(request,20000),setTimeout(request,50000)]}
+// Taster nur nach frischem Status bedienen (höchstens 30 s alt, kein beim Server gespeicherter)
+function cpFresh(){return online!==false&&Date.now()-stAt<30000}
+async function cpGet(){const t=Date.now();if(!tx('?'))return false;$('msg').textContent='Aktueller Status wird geholt …';
+ while(Date.now()-t<10000){await new Promise(r=>setTimeout(r,200));if(stAt>=t){$('msg').textContent='';return true}}
+ $('msg').textContent='Keine Antwort vom ESP.';return false}
+function cpSent(){const t=Date.now();$('msg').textContent='';setTimeout(()=>{if(stAt<t)$('msg').textContent='Keine Antwort vom ESP.'},10000)}
 function saveConn(){const c={h:$('fH').value.trim().replace(/^.*:\/\//,'').replace(/[:/].*$/,''),po:$('fPo').value.trim()||'8084',b:$('fB').value.trim()||'womo',u:$('fU').value.trim(),pw:$('fPw').value};
  try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}ov();connect()}
 function render(){renderS();tick()}
 function tick(){if(!S){$('age').textContent='noch kein Status';return}const s=S.ts?Math.max(0,Math.round(Date.now()/1000-S.ts)):null;
- $('age').textContent=(s===null?'Stand unbekannt':'Stand vor '+ago(s))+(online===false?' (ESP offline)':'')}
+ $('age').textContent=(s===null?'Stand unbekannt':'Stand vor '+ago(s))+(online===false?' (ESP offline)':'');renderCp()}
 setInterval(tick,5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cl&&cl.connected)request()});
 if(typeof mqtt==='undefined')setConn('MQTT-Bibliothek nicht geladen (Internet?)');else connect();
