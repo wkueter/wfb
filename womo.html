@@ -23,7 +23,7 @@ button.sec{background:transparent;color:var(--acc)}button.on{outline:3px solid v
 
 :root{--dh:100vh}@supports(height:100dvh){:root{--dh:100dvh}}
 html.rot{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0;overflow:auto;overscroll-behavior:contain}html.rot body.ovo{overflow:hidden}
-.ck{cursor:pointer}.sv{font-weight:700}.pd{fill:var(--mut)!important}
+.ck{cursor:pointer}.gb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;color:var(--mut)}.gb.go{color:var(--ok)}.gb text{fill:var(--fg)}.sv{font-weight:700}.pd{fill:var(--mut)!important}
 .ov{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:9}
 .ovb{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0}
 .ovb b{margin-right:auto}.ovm{max-width:760px;margin:0 auto;padding:10px 14px 40px}
@@ -49,6 +49,9 @@ body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 <circle cx=420 cy=48 r=15 fill=none stroke=currentColor stroke-width=7 stroke-dasharray="4.7 3.2" opacity=.8 />
 <circle cx=420 cy=48 r=11 fill=none stroke=currentColor stroke-width=3 opacity=.8 />
 <text x=420 y=84 text-anchor=middle font-size=10 fill=currentColor opacity=.7>Einstellungen</text></g>
+<g class=ck onclick="chkOpen()"><rect x=54 y=22 width=60 height=70 fill=transparent />
+<g fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round opacity=.8><rect x=70 y=33 width=28 height=34 rx=4 /><path d="M79 33 v-3 h10 v3 M75 45 l2.5 2.5 l4 -5 M75 57 l2.5 2.5 l4 -5 M86 46 h7 M86 58 h7" /></g>
+<text x=84 y=84 text-anchor=middle font-size=10 fill=currentColor opacity=.7>Losfahren</text></g>
 <g id=sol class=ck onclick="openSol()" style="display:none"><rect x=190 y=44 width=120 height=44 fill=transparent />
 <g fill=none stroke=currentColor stroke-width=1.6 opacity=.85><rect x=194 y=50 width=26 height=17 rx=1.5 /><path d="M194 55.7 h26 M194 61.3 h26 M202.7 50 v17 M211.3 50 v17" /></g>
 <text id=sol1 x=225 y=64 font-size=14 font-weight=700 fill=currentColor>–</text>
@@ -64,24 +67,33 @@ body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 <path id=cps d="M162.4 402.6 a7.2 7.2 0 1 0 9.2 0 M167 399 v8" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round /></g>
 <g class=ck onclick="openErr()"><rect id=ebox x=200 y=393 width=160 height=29 rx=8 fill=none stroke=currentColor stroke-width=2.5 opacity=.9 />
 <text id=etx x=280 y=413 text-anchor=middle font-size=15 fill=currentColor>–</text></g>
-<text id=hinfo x=280 y=440 text-anchor=middle font-size=13 fill=currentColor opacity=.8></text>
-<g transform="translate(0 14)"><g class=ck onclick=""><rect x=150 y=436 width=40 height=104 fill=transparent />
-<rect x=164 y=440 width=12 height=7 rx=2 fill=currentColor opacity=.8 />
-<rect x=158 y=447 width=24 height=44 rx=7 fill=none stroke=currentColor stroke-width=2 />
-<rect id=gfill x=160 y=489 width=20 height=0 rx=5 fill=currentColor opacity=.45 />
-<text id=gp x=170 y=512 text-anchor=middle font-size=16 fill=currentColor>–</text></g>
-<g class=ck onclick="chooseW()"><rect x=198 y=436 width=50 height=104 fill=transparent />
-<path d="M204 458 q4.5 -6 9 0 t9 0 t9 0 t9 0 M204 471 q4.5 -6 9 0 t9 0 t9 0 t9 0" fill=none stroke=currentColor stroke-width=2.5 />
-<text id=tw x=222 y=512 text-anchor=middle font-size=16 fill=currentColor>–</text>
-<text id=sw x=222 y=532 text-anchor=middle font-size=14 class=sv fill=currentColor>–</text></g>
-<g class=ck onclick="chooseT()"><rect x=255 y=436 width=50 height=104 fill=transparent />
-<rect x=276 y=441 width=8 height=36 rx=4 fill=none stroke=currentColor stroke-width=2 />
-<circle cx=280 cy=482 r=7 fill=currentColor opacity=.8 /><line x1=280 y1=452 x2=280 y2=478 stroke=currentColor stroke-width=3 opacity=.8 />
-<text id=tr x=280 y=512 text-anchor=middle font-size=16 fill=currentColor>–</text>
-<text id=st x=280 y=532 text-anchor=middle font-size=14 class=sv fill=currentColor>–</text></g>
-<g class=ck onclick="chooseM()"><rect x=312 y=436 width=50 height=104 fill=transparent />
-<g transform="translate(336 464)" fill=currentColor opacity=.8><ellipse rx=5 ry=11 cy=-11 /><ellipse rx=5 ry=11 cy=-11 transform="rotate(120)" /><ellipse rx=5 ry=11 cy=-11 transform="rotate(240)" /><circle r=3.5 /></g>
-<text id=sm x=336 y=512 text-anchor=middle font-size=15 class=sv fill=currentColor>–</text></g></g>
+<text id=hinfo x=280 y=437 text-anchor=middle font-size=13 fill=currentColor opacity=.8></text>
+<g transform="translate(0 18)"><g id=gb0 class="ck gb"><rect x=133 y=424 width=44 height=114 fill=transparent />
+<text id=gn0 x=155 y=435 text-anchor=middle font-size=11 fill=currentColor></text>
+<rect x=149 y=440 width=12 height=7 rx=2 fill=currentColor opacity=.8 />
+<rect x=143 y=447 width=24 height=44 rx=7 fill=none stroke=currentColor stroke-width=2 />
+<rect id=gf0 x=145 y=489 width=20 height=0 rx=5 fill=currentColor opacity=.45 />
+<text id=gp0 x=155 y=512 text-anchor=middle font-size=14 fill=currentColor>–</text>
+<text id=gk0 x=155 y=532 text-anchor=middle font-size=11 fill=currentColor opacity=.75></text></g>
+<g id=gb1 class="ck gb"><rect x=177 y=424 width=44 height=114 fill=transparent />
+<text id=gn1 x=199 y=435 text-anchor=middle font-size=11 fill=currentColor></text>
+<rect x=193 y=440 width=12 height=7 rx=2 fill=currentColor opacity=.8 />
+<rect x=187 y=447 width=24 height=44 rx=7 fill=none stroke=currentColor stroke-width=2 />
+<rect id=gf1 x=189 y=489 width=20 height=0 rx=5 fill=currentColor opacity=.45 />
+<text id=gp1 x=199 y=512 text-anchor=middle font-size=14 fill=currentColor>–</text>
+<text id=gk1 x=199 y=532 text-anchor=middle font-size=11 fill=currentColor opacity=.75></text></g>
+<g class=ck onclick="chooseW()"><rect x=224 y=436 width=46 height=104 fill=transparent />
+<path d="M229 458 q4.5 -6 9 0 t9 0 t9 0 t9 0 M229 471 q4.5 -6 9 0 t9 0 t9 0 t9 0" fill=none stroke=currentColor stroke-width=2.5 />
+<text id=tw x=247 y=512 text-anchor=middle font-size=14 fill=currentColor>–</text>
+<text id=sw x=247 y=532 text-anchor=middle font-size=12 class=sv fill=currentColor>–</text></g>
+<g class=ck onclick="chooseT()"><rect x=272 y=436 width=46 height=104 fill=transparent />
+<rect x=292 y=441 width=8 height=36 rx=4 fill=none stroke=currentColor stroke-width=2 />
+<circle cx=296 cy=482 r=7 fill=currentColor opacity=.8 /><line x1=296 y1=452 x2=296 y2=478 stroke=currentColor stroke-width=3 opacity=.8 />
+<text id=tr x=296 y=512 text-anchor=middle font-size=14 fill=currentColor>–</text>
+<text id=st x=299 y=532 text-anchor=middle font-size=12 class=sv fill=currentColor>–</text></g>
+<g class=ck onclick="chooseM()"><rect x=320 y=436 width=46 height=104 fill=transparent />
+<g transform="translate(343 464)" fill=currentColor opacity=.8><ellipse rx=5 ry=11 cy=-11 /><ellipse rx=5 ry=11 cy=-11 transform="rotate(120)" /><ellipse rx=5 ry=11 cy=-11 transform="rotate(240)" /><circle r=3.5 /></g>
+<text id=sm x=343 y=512 text-anchor=middle font-size=14 class=sv fill=currentColor>–</text></g></g>
 <text id=vb x=250 y=570 text-anchor=middle font-size=15 fill=currentColor>Bordnetz – V</text>
 <g class=ck onclick="request()"><rect x=175 y=258 width=150 height=48 rx=12 fill=none stroke=var(--acc) stroke-width=2.5 />
 <text x=250 y=289 text-anchor=middle font-size=18 font-weight=700 fill=var(--acc)>Abfragen</text></g>
@@ -92,10 +104,14 @@ body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 <div class="al ctr"><div class=mut id=ainfo></div>
 <div class=btns><button class=sec data-a=auto onclick="tx('a=auto')">Automatik</button><button class=sec data-a=on onclick="tx('a=on')">Scharf</button><button class=sec data-a=off onclick="tx('a=off')">Aus</button></div>
 <div class=mut style="margin-top:6px" id=phones></div></div>
-<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.23 · 20.12.2026 · <u>neu laden</u></p>
+<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.28 · 26.12.2026 · <u>neu laden</u></p>
 </main>
 <div class=ov id=ovV><div class=ovb><b>Solar-Laderegler</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card id=vd></div></div></div>
 <div class=ov id=ovC><div class=ovb><b id=cT></b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div class=ch id=cB></div></div></div></div>
+<div class=ov id=ovF><div class=ovb><b>Losfahren</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div id=ckl></div></div>
+<div class=card><button class=sec id=ckb onclick="chkEd()">Liste bearbeiten</button>
+<div id=cka style="display:none"><label for=ckt>Neuer Punkt</label><div style="display:flex;gap:8px"><input id=ckt maxlength=40 placeholder="z. B. Trittstufe eingefahren?" style="flex:1;min-width:0"><button onclick="chkAdd()">Hinzufügen</button></div></div>
+<div id=ckm class=bad style="margin-top:8px"></div></div></div></div>
 <div class=ov id=ovE><div class=ovb><b>Störung</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card>
 <label for=en>Fehlernummer (wie am CP plus, z. B. 517)</label>
 <div style="display:flex;gap:8px;align-items:center"><button class=sec onclick="step(-1)" style="flex:0 0 56px">▼</button>
@@ -156,9 +172,49 @@ async function cpAsk(){if(!S||!S.h||S.h.ko>0||cpP)return;if(!cpFresh()&&!await c
  if(h.cp===0)cpQ('Heizung einschalten?',[['1','Einschalten'],['','Abbrechen']]);
  else if(curErr())cpQ('Störung '+errCode(curErr()),[['q','Fehler quittieren'],['0','Heizung ausschalten'],['','Abbrechen']]);
  else cpQ('Heizung ausschalten?',[['0','Ausschalten'],['','Abbrechen']])}
+// Gasflaschen: kurz antippen = Seite öffnen, lange antippen = Ventil offen (grün) / zu (grau)
+const gv=[null,null];
+function gasList(){const g=S&&S.g||{};return g.b||[{p:g.p}]}
+function renderGas(){const b=gasList();for(let i=0;i<2;i++){const x=b[i]||{},p=gv[i];if(p&&(Date.now()-p.ts>30000||p.o==x.o))gv[i]=null;
+  $('gb'+i).classList.toggle('go',!!(gv[i]?gv[i].o:x.o));
+  $('gp'+i).textContent=x.p==null?'–':Math.round(x.p)+' %';$('gk'+i).textContent=x.kg?x.kg+' kg':'';
+  const h=x.p==null?0:Math.max(0,Math.min(100,x.p))*0.4,f=$('gf'+i);f.setAttribute('height',h);f.setAttribute('y',489-h);
+  const n=$('gn'+i),t=x.n||'';if(n.textContent!==t){n.textContent=t;n.setAttribute('font-size',11);const w=n.getComputedTextLength();if(w>42)n.setAttribute('font-size',Math.max(6,11*42/w).toFixed(1))}}}
+// kurz aufblitzen, der Finger verdeckt die Flasche (schwarz, in der dunklen Ansicht weiß)
+function blitz(){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:'+(matchMedia('(prefers-color-scheme:dark)').matches?'#fff':'#000');document.body.appendChild(d);setTimeout(()=>d.remove(),180)}
+function gasTog(i){if(!S)return;const x=gasList()[i]||{},o=(gv[i]?gv[i].o:x.o)?0:1;if(tx('v'+(i+1)+'='+o)===false)return;gv[i]={o:o,ts:Date.now()};blitz();gasSent();renderGas()}
+[0,1].forEach(i=>{const e=$('gb'+i);let t=0,sx=0,sy=0,lg=0;const stop=()=>{clearTimeout(t);t=0};
+ e.addEventListener('pointerdown',v=>{sx=v.clientX;sy=v.clientY;lg=0;stop();t=setTimeout(()=>{t=0;lg=1;gasTog(i)},600)});
+ e.addEventListener('pointermove',v=>{if(Math.hypot(v.clientX-sx,v.clientY-sy)>12)stop()});
+ ['pointerup','pointercancel','pointerleave'].forEach(k=>e.addEventListener(k,stop));
+ e.addEventListener('contextmenu',v=>v.preventDefault());
+ e.addEventListener('click',()=>{if(lg){lg=0;return}gasTap(i)})});
+// Checkliste zum Losfahren: Heizung und Gas setzt der Status, eigene Punkte bei jedem Öffnen neu bestätigen
+let cko=0,ckd={},cke=false,ckh='';
+function he(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function chkOpen(){cko=Date.now();ckd={};cke=false;ckh='';$('ckm').textContent='';$('cka').style.display='none';$('ckb').textContent='Liste bearbeiten';ov('ovF');renderChk();chkAsk()}
+function chkFix(){if(!S||!chkNew())return [[0,'wird geprüft …'],[0,'wird geprüft …']];const h=S.h||{},c=cur(h),b=gasList();
+ const heiz=h.cp===0?[1,'CP plus ist aus']:!h.ok?[0,'keine Heizungsdaten']:c.t||c.w?[0,[c.t?'Raum '+c.t+' °C':'',c.w?'Wasser '+(WAT[c.w]||c.w):''].filter(x=>x).join(', ')]:[1,'Raum und Wasser aus'];
+ const o=[0,1].filter(i=>gv[i]?gv[i].o:(b[i]||{}).o);
+ return [heiz,o.length?[0,'offen: '+o.map(i=>(b[i]||{}).n||'Flasche '+(i+1)).join(', ')]:[1,'keine Flasche als offen markiert']]}
+function chkRow(ok,t,sub,click,del){return '<div style="display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer" onclick="'+click+'"><span style="flex:0 0 28px;height:28px;border-radius:7px;border:2px solid '+(ok?'var(--ok)':'var(--mut)')+';background:'+(ok?'var(--ok)':'transparent')+';color:#fff;text-align:center;line-height:24px;font-size:20px;font-weight:700">'+(ok?'✓':'')+'</span>'+
+ '<span style="flex:1;font-size:17px">'+he(t)+(sub?'<br><span class=mut>'+he(sub)+'</span>':'')+'</span>'+(del==null?'':'<button class=sec onclick="event.stopPropagation();chkDel('+del+')">Löschen</button>')+'</div>'}
+function renderChk(){if($('ovF').style.display!='block')return;const f=chkFix(),l=S&&S.cl||[];
+ let t=chkRow(f[0][0],'Heizung aus?',f[0][1],'chkAgain()')+chkRow(f[1][0],'Gasflasche zu?',f[1][1],'chkAgain()')+l.map((x,i)=>chkRow(ckd[x],x,'','chkTap('+i+')',cke?i:null)).join('');
+ const n=2+l.length-f[0][0]-f[1][0]-l.filter(x=>ckd[x]).length;
+ t+='<p style="font-size:18px;font-weight:700;margin:14px 0 0;color:'+(n?'var(--warn)':'var(--ok)')+'">'+(n?'Noch offen: '+n:'Alles erledigt. Gute Fahrt!')+'</p>';if(t!==ckh){ckh=t;$('ckl').innerHTML=t}}
+function chkTap(i){const x=S.cl[i];ckd[x]=!ckd[x];renderChk()}
+function chkAgain(){cko=Date.now();renderChk();chkAsk()}
+function chkEd(){cke=!cke;$('cka').style.display=cke?'block':'none';$('ckb').textContent=cke?'Bearbeiten beenden':'Liste bearbeiten';$('ckm').textContent='';renderChk()}
+function chkAdd(){const e=$('ckt'),t=e.value.trim().replace(/\s+/g,' '),l=S&&S.cl||[];$('ckm').textContent='';if(!t||!S)return;
+ if(l.includes(t)){$('ckm').textContent='Steht schon in der Liste.';return}if(l.length>=15){$('ckm').textContent='Höchstens 15 eigene Punkte.';return}
+ if(new TextEncoder().encode(t).length>60){$('ckm').textContent='Text ist zu lang.';return}
+ if(tx('ca='+encodeURIComponent(t))===false){$('ckm').textContent='Nicht verbunden.';return}S.cl=l.concat(t);e.value='';renderChk()}
+function chkDel(i){const x=S.cl[i];if(tx('cd='+encodeURIComponent(x))===false){$('ckm').textContent='Nicht verbunden.';return}S.cl=S.cl.filter(y=>y!==x);renderChk()}
+function alQ(){$('cT').textContent='ALARM zurücksetzen?';$('cB').innerHTML='<div style="grid-column:1/-1;display:grid;gap:12px"><button class=sec onclick="ov();tx(\'a=reset\')">Zurücksetzen</button><button class=sec onclick="ov()">Abbrechen</button></div>';ov('ovC')}
 function hstt(h){return h.st===0?'aus':h.st===1?'Warnung':h.st===4?'Start/Abkühlen':h.st>=5?'in Betrieb':'?'}
 function renderS(){if(!S)return;const h=S.h||{},g=S.g||{},a=S.a||{};
- $('gp').textContent=g.p==null?'–':Math.round(g.p)+' %';const gh=g.p==null?0:Math.max(0,Math.min(100,g.p))*0.4;$('gfill').setAttribute('height',gh);$('gfill').setAttribute('y',489-gh);
+ renderGas(g);renderChk();
  $('vb').textContent='Bordnetz '+(S.v==null?'–':Number(S.v).toFixed(1).replace('.',','))+' V';
  const eb=$('ebox'),et=$('etx');
  if(h.cp===0||!h.ok){['tw','tr','sw','st','sm'].forEach(i=>$(i).textContent='–');eb.style.stroke='var(--mut)';et.textContent='keine Heizungsdaten';
@@ -173,7 +229,7 @@ function renderS(){if(!S)return;const h=S.h||{},g=S.g||{},a=S.a||{};
  pe.style.display=a.pr?'':'none';pe.style.color=col;$('pcm').textContent=a.cm?(a.cm/100).toFixed(1).replace('.',',')+' m':'';
  sk.style.display=a.sh?'':'none';sk.style.color=col;
  $('as').textContent=AS[a.s]||'–';$('as').style.fill=a.s==3?'var(--bad)':a.s==2?'var(--warn)':a.s==1?'var(--ok)':'';
- $('as').style.cursor=a.s==3?'pointer':'';$('as').onclick=a.s==3?()=>{if(confirm('ALARM zurücksetzen?'))tx('a=reset')}:null;
+ $('as').style.cursor=a.s==3?'pointer':'';$('as').onclick=a.s==3?alQ:null;
  $('ainfo').textContent='Betriebsart '+(AM[a.m]||'–')+(a.since!=null?' · seit '+ago(a.since):'')+(a.r?' · '+a.r:'')+(a.ph?' · Handy in der Nähe':'');
  renderSol();
  document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',['auto','on','off'][a.m]===b.dataset.a));
@@ -190,7 +246,7 @@ function openSol(){const so=S&&S.s;if(!so)return;const r=(a,b)=>'<tr><td class=m
  (so.age!=null?r('Empfangen vor',so.age+' s (Signal '+so.rssi+' dBm)'):'')+'</table>';ov('ovV')}
 function ago(s){return s<0?'nie':s<90?s+' s':s<5400?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+' d'}
 const CID='w'+Math.random().toString(36).slice(2,12);let full=false,fver='',wait={},rid=0,miss=0,curP='/',lastG={},loadN=0;
-const STATIC=['/','/menu','/handys','/kalib','/log','/radar'];
+const STATIC=['/','/menu','/handys','/kalib','/gassensor1','/gassensor2','/log','/radar'];
 function rqErr(t){for(const k in wait){clearTimeout(wait[k].t);wait[k].no(new Error(t))}wait={}}
 function tun(m,p,b){return new Promise((ok,no)=>{if(!cl||!cl.connected)return no(new Error('nicht verbunden'));const id=++rid;
  const w=wait[id]={ok,no,parts:[],n:0,last:Date.now()};
@@ -258,6 +314,10 @@ function tx(c){if(!cl||!cl.connected){$('msg').textContent='Nicht mit dem Server
 function request(){if(tx('?'))$('msg').textContent='Status angefordert …'}
 // nach einer Änderung: die Heizung braucht 15–45 s, dann den Status zweimal nachfragen
 function afterSet(){$('msg').textContent='Gesendet – Antwort der Heizung in ca. 15–45 s.';rq.forEach(clearTimeout);rq=[setTimeout(request,20000),setTimeout(request,50000)]}
+function chkAsk(){if(!tx('?'))$('msg').textContent=''}
+function chkNew(){return online!==false&&stAt>=cko}
+function gasTap(){$('msg').textContent='Lange antippen: Ventil offen (grün) oder zu (grau).'}
+function gasSent(){$('msg').textContent='Gesendet.';setTimeout(request,1500)}
 // Taster nur nach frischem Status bedienen (höchstens 30 s alt, kein beim Server gespeicherter)
 function cpFresh(){return online!==false&&Date.now()-stAt<30000}
 async function cpGet(){const t=Date.now();if(!tx('?'))return false;$('msg').textContent='Aktueller Status wird geholt …';
