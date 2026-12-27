@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Womo">
-<title>Womo</title>
+<meta name="apple-mobile-web-app-title" content="WAB">
+<title>WAB – WiniMobil Alarm-Box</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#121417);--card:light-dark(#fff,#1c1f24);--fg:light-dark(#1d1f23,#e8eaed);--mut:light-dark(#6b7280,#9aa0a6);--acc:light-dark(#0b6bcb,#5aa9ff);--ok:light-dark(#067647,#4ade80);--warn:light-dark(#b54708,#fbbf24);--bad:light-dark(#b42318,#ff7b72);--line:light-dark(#e3e5e8,#2c3036)}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
@@ -34,6 +34,7 @@ html.rot{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-ori
 body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 .al{margin-top:4px}.al .btns{margin-top:6px}
 #msg:empty{min-height:0;margin:0}
+html.dk{color-scheme:dark;--bg:#000;--card:#1c1f24;--fg:#fff;--mut:#a5abb3;--acc:#5aa9ff;--bad:#ff7b72;--ok:#4ade80;--warn:#fbbf24;--line:#2c3036}
 </style>
 </head>
 <body>
@@ -49,10 +50,7 @@ body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 <circle cx=420 cy=48 r=15 fill=none stroke=currentColor stroke-width=7 stroke-dasharray="4.7 3.2" opacity=.8 />
 <circle cx=420 cy=48 r=11 fill=none stroke=currentColor stroke-width=3 opacity=.8 />
 <text x=420 y=84 text-anchor=middle font-size=10 fill=currentColor opacity=.7>Einstellungen</text></g>
-<g class=ck onclick="chkOpen()"><rect x=54 y=22 width=60 height=70 fill=transparent />
-<g fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round opacity=.8><rect x=70 y=33 width=28 height=34 rx=4 /><path d="M79 33 v-3 h10 v3 M75 45 l2.5 2.5 l4 -5 M75 57 l2.5 2.5 l4 -5 M86 46 h7 M86 58 h7" /></g>
-<text x=84 y=84 text-anchor=middle font-size=10 fill=currentColor opacity=.7>Losfahren</text></g>
-<g id=sol class=ck onclick="openSol()" style="display:none"><rect x=190 y=44 width=120 height=44 fill=transparent />
+<g id=sol class=ck onclick="openSol()"><rect x=190 y=44 width=120 height=44 fill=transparent />
 <g fill=none stroke=currentColor stroke-width=1.6 opacity=.85><rect x=194 y=50 width=26 height=17 rx=1.5 /><path d="M194 55.7 h26 M194 61.3 h26 M202.7 50 v17 M211.3 50 v17" /></g>
 <text id=sol1 x=225 y=64 font-size=14 font-weight=700 fill=currentColor>–</text>
 <text id=sol2 x=250 y=82 text-anchor=middle font-size=12 fill=currentColor opacity=.75></text></g>
@@ -104,7 +102,7 @@ body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 <div class="al ctr"><div class=mut id=ainfo></div>
 <div class=btns><button class=sec data-a=auto onclick="tx('a=auto')">Automatik</button><button class=sec data-a=on onclick="tx('a=on')">Scharf</button><button class=sec data-a=off onclick="tx('a=off')">Aus</button></div>
 <div class=mut style="margin-top:6px" id=phones></div></div>
-<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.28 · 26.12.2026 · <u>neu laden</u></p>
+<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.31 · 27.12.2026 · <u>neu laden</u></p>
 </main>
 <div class=ov id=ovV><div class=ovb><b>Solar-Laderegler</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card id=vd></div></div></div>
 <div class=ov id=ovC><div class=ovb><b id=cT></b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div class=ch id=cB></div></div></div></div>
@@ -119,7 +117,7 @@ body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 <div id=ed style="margin-top:12px"></div></div></div></div>
 <div id=full style="display:none;position:fixed;inset:0;z-index:8;background:var(--bg)">
 <div id=fb style="display:none;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:14px;z-index:1;cursor:pointer"></div>
-<iframe id=fr title="ESP" style="border:0;width:100%;height:100%;display:block"></iframe></div>
+<iframe id=fr title="WAB" style="border:0;width:100%;height:100%;display:block"></iframe></div>
 <div class=ov id=ovS><div class=ovb><b>Verbindung einrichten</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card>
 <p class=mut>Die Zugangsdaten bleiben nur in diesem Browser auf diesem Gerät gespeichert.</p>
 <label for=fH>MQTT-Server</label><input id=fH autocomplete=off autocapitalize=off spellcheck=false>
@@ -128,7 +126,21 @@ body>main{padding:max(4px,env(safe-area-inset-top)) 14px 10px}
 <label for=fU>Benutzername</label><input id=fU autocomplete=username autocapitalize=off>
 <label for=fPw>Passwort</label><input id=fPw type=password autocomplete=current-password>
 <div class=btns><button onclick="saveConn()">Speichern und verbinden</button></div>
-<p class=mut>Status kommt nur auf Anfrage („Abfragen“, beim Öffnen und nach jedem Befehl), um Datenvolumen der Womo-SIM zu sparen. Ist der ESP im Heim-WLAN, öffnen sich automatisch alle Seiten des ESP.</p></div></div></div>
+<p class=mut>Status kommt nur auf Anfrage („Abfragen“, beim Öffnen und nach jedem Befehl), um Datenvolumen der Womo-SIM zu sparen. Ist die WAB im Heim-WLAN, öffnen sich automatisch alle ihre Seiten.</p></div></div></div>
+<style>.dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:18vh 16px 16px}
+.dlg>div{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:18px;width:100%;max-width:420px}.dlg p{margin:0 0 14px;font-size:17px;white-space:pre-line}.dlg input{margin:0 0 14px}.dlg button{display:block;width:100%;margin-top:8px}</style>
+<script>
+// Knöpfe: [Text, Wert oder Funktion, 1 = unauffällig]; mit Eingabefeld (v) liefert Wert true den Text
+function dlgBox(t,k,v){return new Promise(ok=>{const d=document.createElement('div'),b=document.createElement('div'),p=document.createElement('p');d.className='dlg';p.textContent=t;b.append(p);let e=null;
+ const zu=x=>{d.remove();const w=typeof x=='function'?x():x;ok(e?(w===true?e.value:null):w)};
+ if(v!=null){e=document.createElement('input');e.value=v;e.onkeydown=x=>{if(x.key=='Enter'){x.preventDefault();zu(true)}};b.append(e)}
+ k.forEach(x=>{const n=document.createElement('button');n.type='button';n.textContent=x[0];if(x[2])n.className='sec';n.onclick=()=>zu(x[1]);b.append(n)});
+ d.append(b);document.body.append(d);if(e){e.focus();e.select()}})}
+function dlgFrage(t,j){return dlgBox(t,[[j,true],['Abbrechen',false,1]])}
+function dlgText(t,v){return dlgBox(t,[['Übernehmen',true],['Abbrechen',false,1]],String(v))}
+function dlgInfo(t){return dlgBox(t,[['OK',true]])}
+function kopiere(t){const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.append(a);a.focus();a.select();a.setSelectionRange(0,t.length);let o=false;try{o=document.execCommand('copy')}catch(e){}a.remove();return o}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const TERR={17:['W', 'Sommerbetrieb mit leerem Wasserbehälter', 'Heizung ausschalten und abkühlen lassen, Boiler mit Wasser füllen.'],18:['W', 'Warmlufttemperatur zu hoch: nicht alle Warmluftrohre angeschlossen, Warmluftaustritte oder Umluftansaugung blockiert', 'Prüfen, ob alle 4 Warmluftrohre angeschlossen sind. Austrittsöffnungen kontrollieren. Blockade der Umluftansaugung entfernen.'],21:['W', 'Raumtemperaturfühler oder sein Kabel defekt', 'Fühlerkabel prüfen. Fühlerwiderstand messen (15 °C: 16,2 kΩ, 20 °C: 12,6 kΩ, 25 °C: 10,0 kΩ). Defektes Teil ersetzen.'],24:['W', 'Drohende Unterspannung: Batterie unter 10,4 V', 'Batterie laden.'],29:['W', 'Heizelement FrostControl hat Kurzschluss', 'Stecker des Heizelements an der Steuereinheit abziehen, Heizelement tauschen.'],42:['W', 'Fenster über dem Kamin offen (Fensterschalter)', 'Fenster schließen.'],43:['W', 'Überspannung über 16,4 V', 'Batteriespannung und Spannungsquellen (z. B. Ladegerät) prüfen.'],44:['W', 'Unterspannung: Batterie unter 10,0 V', 'Batterie laden, alte Batterie ggf. ersetzen.'],45:['W', 'Keine 230 V, 230-V-Sicherung defekt oder Überhitzungsschutz ausgelöst', '230 V wiederherstellen, Sicherung erneuern bzw. Überhitzungsschutz zurückstellen (siehe Anleitung Combi).'],112:['E', 'Gasflasche leer', 'Gasflasche wechseln.'],121:['E', 'Gasflasche oder Schnellschlussventil in der Gasleitung zu', 'Gaszufuhr prüfen und Ventile öffnen.'],122:['E', 'Gasdruckregler vereist', 'Reglerheizung (EisEx) verwenden.'],202:['E', 'Zu viel Butan in der Gasflasche', 'Propan verwenden – Butan eignet sich besonders unter 10 °C nicht zum Heizen.'],211:['E', 'Verbrennungsluftzufuhr oder Abgasaustritt verschlossen', 'Öffnungen auf Schneematsch, Eis, Laub usw. prüfen und freimachen.'],212:['E', 'Gasdruckregler defekt', 'Gasdruckregler prüfen bzw. tauschen.'],255:['W', 'Heizung hat keine 12 V oder keine Verbindung zum Bedienteil', '12-V-Versorgung sicherstellen, Verbindung zwischen Heizung und Bedienteil herstellen.'],301:['W', 'Überspannung über 16,4 V', 'Batteriespannung und Spannungsquellen (z. B. Ladegerät) prüfen.'],417:['W', 'Überspannung über 16,4 V', 'Batteriespannung und Spannungsquellen (z. B. Ladegerät) prüfen.'],302:['W', 'Unterspannung: Batterie unter 10,0 V', 'Batterie laden, alte Batterie ggf. ersetzen.'],418:['W', 'Unterspannung: Batterie unter 10,0 V', 'Batterie laden, alte Batterie ggf. ersetzen.'],303:['W', 'Drohende Unterspannung: Batterie unter 10,4 V', 'Batterie laden.'],411:['W', 'Drohende Unterspannung: Batterie unter 10,4 V', 'Batterie laden.'],401:['W', 'Sommerbetrieb mit leerem Wasserbehälter', 'Heizung ausschalten und abkühlen lassen, Boiler mit Wasser füllen.'],402:['W', 'Warmlufttemperatur zu hoch: nicht alle Warmluftrohre angeschlossen, Warmluftaustritte oder Umluftansaugung blockiert', 'Prüfen, ob alle 4 Warmluftrohre angeschlossen sind. Austrittsöffnungen kontrollieren. Blockade der Umluftansaugung entfernen.'],407:['W', 'Keine 230 V oder 230-V-Sicherung defekt', '230 V wiederherstellen bzw. Sicherung erneuern (siehe Anleitung Combi).'],408:['W', 'Keine Gaszufuhr im Mix-Betrieb (elektrisch wird weiter geheizt)', 'Gaszufuhr prüfen, siehe Störung 507.'],412:['W', 'Fenster über dem Kamin offen (Fensterschalter)', 'Fenster schließen.'],507:['E', 'Gasflasche leer', 'Gasflasche wechseln.'],516:['E', 'Gasflasche oder Schnellschlussventil in der Gasleitung zu', 'Gaszufuhr prüfen und Ventile öffnen.'],517:['E', 'Gasdruckregler vereist, zu viel Butan in der Flasche, Verbrennungsluft/Abgasaustritt verschlossen oder Gasdruckregler defekt. (Bei uns auch bei zugedrehter Gasflasche aufgetreten.)', 'Gas prüfen und aufdrehen. EisEx verwenden, Propan statt Butan, Öffnungen außen freimachen, ggf. Gasdruckregler prüfen/tauschen. Danach Störung am CP plus quittieren (Drehknopf).'],607:['E', 'Höchstzahl der Fehlerrücksetzungen erreicht', '15 Minuten warten, dann Störung zurücksetzen.'],621:['E', 'Raumtemperaturfühler oder sein Kabel defekt', 'Fühlerkabel prüfen. Fühlerwiderstand messen (15 °C: 16,2 kΩ, 20 °C: 12,6 kΩ, 25 °C: 10,0 kΩ). Defektes Teil ersetzen.'],624:['E', 'Heizelement FrostControl hat Kurzschluss', 'Stecker des Heizelements an der Steuereinheit abziehen, Heizelement tauschen.'],632:['E', 'Überhitzungsschutz hat ausgelöst', 'Überhitzungsschutz zurückstellen (siehe Anleitung Combi).'],7064:['E', 'Kommunikationsfehler', 'Bedienteil CP plus ausbauen (Drehknopf abziehen, Schraube dahinter lösen). Versorgungsstecker (2-polig) und Buskabel abziehen, 10 s warten, wieder anstecken. Menü Einstellungen – Reset – Reset bestätigen: Anzeige INIT.., Hintergrundbeleuchtung flackert kurz. Bedienteil wieder einbauen.']};
@@ -181,7 +193,7 @@ function renderGas(){const b=gasList();for(let i=0;i<2;i++){const x=b[i]||{},p=g
   const h=x.p==null?0:Math.max(0,Math.min(100,x.p))*0.4,f=$('gf'+i);f.setAttribute('height',h);f.setAttribute('y',489-h);
   const n=$('gn'+i),t=x.n||'';if(n.textContent!==t){n.textContent=t;n.setAttribute('font-size',11);const w=n.getComputedTextLength();if(w>42)n.setAttribute('font-size',Math.max(6,11*42/w).toFixed(1))}}}
 // kurz aufblitzen, der Finger verdeckt die Flasche (schwarz, in der dunklen Ansicht weiß)
-function blitz(){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:'+(matchMedia('(prefers-color-scheme:dark)').matches?'#fff':'#000');document.body.appendChild(d);setTimeout(()=>d.remove(),180)}
+function blitz(){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:'+(document.documentElement.classList.contains('dk')||matchMedia('(prefers-color-scheme:dark)').matches?'#fff':'#000');document.body.appendChild(d);setTimeout(()=>d.remove(),180)}
 function gasTog(i){if(!S)return;const x=gasList()[i]||{},o=(gv[i]?gv[i].o:x.o)?0:1;if(tx('v'+(i+1)+'='+o)===false)return;gv[i]={o:o,ts:Date.now()};blitz();gasSent();renderGas()}
 [0,1].forEach(i=>{const e=$('gb'+i);let t=0,sx=0,sy=0,lg=0;const stop=()=>{clearTimeout(t);t=0};
  e.addEventListener('pointerdown',v=>{sx=v.clientX;sy=v.clientY;lg=0;stop();t=setTimeout(()=>{t=0;lg=1;gasTog(i)},600)});
@@ -197,8 +209,9 @@ function chkFix(){if(!S||!chkNew())return [[0,'wird geprüft …'],[0,'wird gepr
  const heiz=h.cp===0?[1,'CP plus ist aus']:!h.ok?[0,'keine Heizungsdaten']:c.t||c.w?[0,[c.t?'Raum '+c.t+' °C':'',c.w?'Wasser '+(WAT[c.w]||c.w):''].filter(x=>x).join(', ')]:[1,'Raum und Wasser aus'];
  const o=[0,1].filter(i=>gv[i]?gv[i].o:(b[i]||{}).o);
  return [heiz,o.length?[0,'offen: '+o.map(i=>(b[i]||{}).n||'Flasche '+(i+1)).join(', ')]:[1,'keine Flasche als offen markiert']]}
+function chkBtn(f,n,c,p){return '<button class=sec aria-label="'+n+'" onclick="event.stopPropagation();'+f+'" style="flex:0 0 40px;width:40px;height:40px;min-width:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:'+c+'"><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round style="flex:none"><path d="'+p+'"/></svg></button>'}
 function chkRow(ok,t,sub,click,del){return '<div style="display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer" onclick="'+click+'"><span style="flex:0 0 28px;height:28px;border-radius:7px;border:2px solid '+(ok?'var(--ok)':'var(--mut)')+';background:'+(ok?'var(--ok)':'transparent')+';color:#fff;text-align:center;line-height:24px;font-size:20px;font-weight:700">'+(ok?'✓':'')+'</span>'+
- '<span style="flex:1;font-size:17px">'+he(t)+(sub?'<br><span class=mut>'+he(sub)+'</span>':'')+'</span>'+(del==null?'':'<button class=sec onclick="event.stopPropagation();chkDel('+del+')">Löschen</button>')+'</div>'}
+ '<span style="flex:1;font-size:17px">'+he(t)+(sub?'<br><span class=mut>'+he(sub)+'</span>':'')+'</span>'+(del==null?'':(del?chkBtn('chkUp('+del+')','Nach oben','var(--fg)','M12 19V5M6 11l6-6l6 6'):'')+chkBtn('chkDel('+del+')','Löschen','#d32f2f','M6 6l12 12M18 6L6 18'))+'</div>'}
 function renderChk(){if($('ovF').style.display!='block')return;const f=chkFix(),l=S&&S.cl||[];
  let t=chkRow(f[0][0],'Heizung aus?',f[0][1],'chkAgain()')+chkRow(f[1][0],'Gasflasche zu?',f[1][1],'chkAgain()')+l.map((x,i)=>chkRow(ckd[x],x,'','chkTap('+i+')',cke?i:null)).join('');
  const n=2+l.length-f[0][0]-f[1][0]-l.filter(x=>ckd[x]).length;
@@ -210,10 +223,11 @@ function chkAdd(){const e=$('ckt'),t=e.value.trim().replace(/\s+/g,' '),l=S&&S.c
  if(l.includes(t)){$('ckm').textContent='Steht schon in der Liste.';return}if(l.length>=15){$('ckm').textContent='Höchstens 15 eigene Punkte.';return}
  if(new TextEncoder().encode(t).length>60){$('ckm').textContent='Text ist zu lang.';return}
  if(tx('ca='+encodeURIComponent(t))===false){$('ckm').textContent='Nicht verbunden.';return}S.cl=l.concat(t);e.value='';renderChk()}
+function chkUp(i){const l=S.cl.slice();if(i<1||i>=l.length)return;if(tx('cu='+encodeURIComponent(l[i]))===false){$('ckm').textContent='Nicht verbunden.';return}[l[i-1],l[i]]=[l[i],l[i-1]];S.cl=l;renderChk()}
 function chkDel(i){const x=S.cl[i];if(tx('cd='+encodeURIComponent(x))===false){$('ckm').textContent='Nicht verbunden.';return}S.cl=S.cl.filter(y=>y!==x);renderChk()}
 function alQ(){$('cT').textContent='ALARM zurücksetzen?';$('cB').innerHTML='<div style="grid-column:1/-1;display:grid;gap:12px"><button class=sec onclick="ov();tx(\'a=reset\')">Zurücksetzen</button><button class=sec onclick="ov()">Abbrechen</button></div>';ov('ovC')}
 function hstt(h){return h.st===0?'aus':h.st===1?'Warnung':h.st===4?'Start/Abkühlen':h.st>=5?'in Betrieb':'?'}
-function renderS(){if(!S)return;const h=S.h||{},g=S.g||{},a=S.a||{};
+function renderS(){if(!S)return;document.documentElement.classList.toggle('dk',!!S.dk);const h=S.h||{},g=S.g||{},a=S.a||{};
  renderGas(g);renderChk();
  $('vb').textContent='Bordnetz '+(S.v==null?'–':Number(S.v).toFixed(1).replace('.',','))+' V';
  const eb=$('ebox'),et=$('etx');
@@ -237,13 +251,13 @@ function renderS(){if(!S)return;const h=S.h||{},g=S.g||{},a=S.a||{};
 const VST={0:'aus',1:'Schwachlast',2:'Fehler',3:'Bulk',4:'Absorption',5:'Erhaltung',6:'Lagerung',7:'Ausgleich',245:'startet',247:'Absorption (wiederholt)',252:'extern gesteuert'};
 const VER={2:'Batteriespannung zu hoch',17:'Regler zu heiß',18:'Überstrom',20:'Bulk-Zeit überschritten',21:'Strommessung gestört',26:'Anschlussklemme überhitzt',28:'Leistungsstufe gestört',33:'PV-Spannung zu hoch',34:'PV-Strom zu hoch',38:'PV-Eingang abgeschaltet (Batterie überladen)',39:'PV-Eingang abgeschaltet',65:'Kommunikationswarnung',66:'Gerät inkompatibel',67:'BMS-Verbindung verloren',114:'CPU-Temperatur zu hoch',116:'Kalibrierdaten verloren',117:'Firmware ungültig',119:'Einstellungen verloren'};
 function nf(v,d){return v==null?'–':Number(v).toFixed(d).replace('.',',')}
-function renderSol(){const so=S&&S.s,g=$('sol');if(!so||so.st==null){g.style.display='none';return}g.style.display='';
+function renderSol(){const so=S&&S.s||{};if(so.st==null){$('sol1').textContent='–';$('sol2').textContent='';return}
  $('sol1').textContent=(so.p==null?'–':so.p)+' W · '+nf(so.i,1)+' A';const e=so.er?' · Fehler '+so.er:'';
  $('sol2').textContent=(VST[so.st]||('Zustand '+so.st))+e;$('sol2').style.fill=so.er||so.st==2?'var(--bad)':''}
-function openSol(){const so=S&&S.s;if(!so)return;const r=(a,b)=>'<tr><td class=mut style="padding:4px 14px 4px 0">'+a+'</td><td><b>'+b+'</b></td></tr>';
+function openSol(){const so=S&&S.s||{},da=so.st!=null;const r=(a,b)=>'<tr><td class=mut style="padding:4px 14px 4px 0">'+a+'</td><td><b>'+b+'</b></td></tr>';
  $('vd').innerHTML='<table>'+r('Solarleistung',(so.p==null?'–':so.p)+' W')+r('Ladestrom',nf(so.i,1)+' A')+r('Batterie (Regler)',nf(so.v,2)+' V')+
- r('Ertrag heute',so.y==null?'–':nf(so.y/1000,2)+' kWh')+r('Ladephase',VST[so.st]||so.st)+r('Fehler',so.er?so.er+' – '+(VER[so.er]||'siehe Victron-Fehlercodes'):'kein Fehler')+
- (so.age!=null?r('Empfangen vor',so.age+' s (Signal '+so.rssi+' dBm)'):'')+'</table>';ov('ovV')}
+ r('Ertrag heute',so.y==null?'–':nf(so.y/1000,2)+' kWh')+r('Ladephase',da?VST[so.st]||so.st:'–')+r('Fehler',!da?'–':so.er?so.er+' – '+(VER[so.er]||'siehe Victron-Fehlercodes'):'kein Fehler')+
+ (so.age!=null?r('Empfangen',so.age<0?'noch nicht':'vor '+ago(so.age)+' (Signal '+so.rssi+' dBm)'):'')+'</table>';ov('ovV')}
 function ago(s){return s<0?'nie':s<90?s+' s':s<5400?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+' d'}
 const CID='w'+Math.random().toString(36).slice(2,12);let full=false,fver='',wait={},rid=0,miss=0,curP='/',lastG={},loadN=0;
 const STATIC=['/','/menu','/handys','/kalib','/gassensor1','/gassensor2','/log','/radar'];
@@ -278,7 +292,7 @@ async function shareFile(){const f=new File([fileT],fileN,{type:'text/plain'});
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=fileN;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000)}
 // Seite des ESP öffnen. Feste Seiten bleiben je Firmware im Browser gespeichert, dann geht es sofort.
 async function openP(u,post){const n=++loadN,p=u.split('?')[0];const bar=$('fb');
- if(p=='/update'||p=='/logout'||p=='/login'){alert('Das geht nur direkt auf der ESP-Seite (Heim-WLAN oder eigenes WLAN des ESP).');loadN--;return}
+ if(p=='/update'||p=='/logout'||p=='/login'){dlgInfo('Das geht nur direkt auf der Seite der WAB (Heim-WLAN oder eigenes WLAN der WAB).');loadN--;return}
  bar.textContent='lädt …';bar.style.display='';
  try{let t,ty='text/html',st=200;const key='womoPg:'+p;let c=null;
   if(post==null&&STATIC.includes(p)){try{c=JSON.parse(localStorage.getItem(key))}catch(e){}}
@@ -288,7 +302,7 @@ async function openP(u,post){const n=++loadN,p=u.split('?')[0];const bar=$('fb')
   if(n!=loadN)return;
   if(ty.startsWith('text/html')){if(p=='/menu')t=t.replace(/<p class=ctr[^>]*><a href=.logout>.*?<.p>/,'').replace('</main>','<p class=mut style="text-align:center"><a href=# onclick="parent.ov(\'ovS\');return false">Verbindung einrichten</a> · <a href=# onclick="parent.location.replace(parent.location.pathname+\'?v=\'+Date.now());return false">Seite neu laden</a></p></main>');curP=p;show(inject(t,n))}
   else if(st!=200){show(inject(frame('Fehler','<p>'+esc(t)+'</p>',curP),n))}
-  else{fileT=t;fileN=p=='/kalib.csv'?'gas_kalibrierung.csv':p=='/verlauf.csv'?'gas_verlauf.csv':'womo-protokoll-'+new Date().toISOString().slice(0,10)+'.txt';
+  else{fileT=t;fileN=p=='/kalib.csv'?'gas_kalibrierung.csv':p=='/verlauf.csv'?'gas_verlauf.csv':'wab-protokoll-'+new Date().toISOString().slice(0,10)+'.txt';
    show(inject(frame(fileN,'<div class=btns><button onclick="parent.shareFile()">Sichern / Teilen</button></div><pre style="white-space:pre-wrap;font-size:12px">'+esc(t)+'</pre>',curP),n))}
   bar.style.display='none'}
  catch(e){if(n!=loadN)return;bar.innerHTML='Seite nicht geladen ('+esc(e.message)+') · <u>erneut</u>';bar.onclick=()=>{bar.onclick=null;openP(u,post)}}}
@@ -322,8 +336,8 @@ function gasSent(){$('msg').textContent='Gesendet.';setTimeout(request,1500)}
 function cpFresh(){return online!==false&&Date.now()-stAt<30000}
 async function cpGet(){const t=Date.now();if(!tx('?'))return false;$('msg').textContent='Aktueller Status wird geholt …';
  while(Date.now()-t<10000){await new Promise(r=>setTimeout(r,200));if(stAt>=t){$('msg').textContent='';return true}}
- $('msg').textContent='Keine Antwort vom ESP.';return false}
-function cpSent(){const t=Date.now();$('msg').textContent='';setTimeout(()=>{if(stAt<t)$('msg').textContent='Keine Antwort vom ESP.'},10000)}
+ $('msg').textContent='Keine Antwort von der WAB.';return false}
+function cpSent(){const t=Date.now();$('msg').textContent='';setTimeout(()=>{if(stAt<t)$('msg').textContent='Keine Antwort von der WAB.'},10000)}
 function saveConn(){const c={h:$('fH').value.trim().replace(/^.*:\/\//,'').replace(/[:/].*$/,''),po:$('fPo').value.trim()||'8084',b:$('fB').value.trim()||'womo',u:$('fU').value.trim(),pw:$('fPw').value};
  try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}ov();connect()}
 function render(){renderS();tick()}
