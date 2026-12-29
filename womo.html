@@ -102,7 +102,7 @@ html.dk{color-scheme:dark;--bg:#000;--card:#1c1f24;--fg:#fff;--mut:#a5abb3;--acc
 <div class="al ctr"><div class=mut id=ainfo></div>
 <div class=btns><button class=sec data-a=auto onclick="tx('a=auto')">Automatik</button><button class=sec data-a=on onclick="tx('a=on')">Scharf</button><button class=sec data-a=off onclick="tx('a=off')">Aus</button></div>
 <div class=mut style="margin-top:6px" id=phones></div></div>
-<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.31 · 27.12.2026 · <u>neu laden</u></p>
+<p class="mut ctr" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer">Seite 5.33 · 29.12.2026 · <u>neu laden</u></p>
 </main>
 <div class=ov id=ovV><div class=ovb><b>Solar-Laderegler</b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card id=vd></div></div></div>
 <div class=ov id=ovC><div class=ovb><b id=cT></b><button class=sec onclick="ov()">Zurück</button></div><div class=ovm><div class=card><div class=ch id=cB></div></div></div></div>
@@ -178,15 +178,17 @@ function renderCp(){const h=S&&S.h;if(!h||h.ko==null){$('cpk').style.display='no
  if(cpP&&(h.ko>0||Date.now()-cpP>8000))cpP=0;const run=h.ko>0||cpP;
  $('cpk').style.color=run?'var(--run)':h.cp!==1?'var(--mut)':curErr()?'var(--bad)':'var(--ok)';$('cpk').style.opacity=cpFresh()?1:.45;return run}
 function cpDo(v){ov();cpP=Date.now();if(tx('cp='+v)===false)cpP=0;else cpSent();render()}
-function cpQ(t,o){$('cT').textContent=t;$('cB').innerHTML='<div style="grid-column:1/-1;display:grid;gap:12px">'+o.map(x=>'<button class=sec onclick="'+(x[0]?"cpDo('"+x[0]+"')":'ov()')+'">'+x[1]+'</button>').join('')+'</div>';ov('ovC')}
+function cpQ(t,o,p){$('cT').textContent=t;$('cB').innerHTML='<div style="grid-column:1/-1;display:grid;gap:12px">'+(p?'<p class=mut style="margin:0">'+p+'</p>':'')+o.map(x=>'<button class=sec onclick="'+(x[0]?"cpDo('"+x[0]+"')":'ov()')+'">'+x[1]+'</button>').join('')+'</div>';ov('ovC')}
 async function cpAsk(){if(!S||!S.h||S.h.ko>0||cpP)return;if(!cpFresh()&&!await cpGet())return;const h=S.h;if(h.ko>0)return;
  if(h.cp===-1){$('msg').textContent='Zustand des CP plus noch unbekannt, bitte kurz warten.';return}
- if(h.cp===0)cpQ('Heizung einschalten?',[['1','Einschalten'],['','Abbrechen']]);
+ if(h.cp===0&&!gasOpen().length)cpQ('Bitte erst eine Gasflasche öffnen',[['','OK']],'Ventil aufdrehen, dann die Flasche auf der Startseite lange antippen, bis sie grün ist.');
+ else if(h.cp===0)cpQ('Heizung einschalten?',[['1','Einschalten'],['','Abbrechen']]);
  else if(curErr())cpQ('Störung '+errCode(curErr()),[['q','Fehler quittieren'],['0','Heizung ausschalten'],['','Abbrechen']]);
  else cpQ('Heizung ausschalten?',[['0','Ausschalten'],['','Abbrechen']])}
 // Gasflaschen: kurz antippen = Seite öffnen, lange antippen = Ventil offen (grün) / zu (grau)
 const gv=[null,null];
 function gasList(){const g=S&&S.g||{};return g.b||[{p:g.p}]}
+function gasOpen(){const b=gasList();return [0,1].filter(i=>gv[i]?gv[i].o:(b[i]||{}).o)}   // als offen markierte Flaschen
 function renderGas(){const b=gasList();for(let i=0;i<2;i++){const x=b[i]||{},p=gv[i];if(p&&(Date.now()-p.ts>30000||p.o==x.o))gv[i]=null;
   $('gb'+i).classList.toggle('go',!!(gv[i]?gv[i].o:x.o));
   $('gp'+i).textContent=x.p==null?'–':Math.round(x.p)+' %';$('gk'+i).textContent=x.kg?x.kg+' kg':'';
@@ -207,16 +209,19 @@ function he(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
 function chkOpen(){cko=Date.now();ckd={};cke=false;ckh='';$('ckm').textContent='';$('cka').style.display='none';$('ckb').textContent='Liste bearbeiten';ov('ovF');renderChk();chkAsk()}
 function chkFix(){if(!S||!chkNew())return [[0,'wird geprüft …'],[0,'wird geprüft …']];const h=S.h||{},c=cur(h),b=gasList();
  const heiz=h.cp===0?[1,'CP plus ist aus']:!h.ok?[0,'keine Heizungsdaten']:c.t||c.w?[0,[c.t?'Raum '+c.t+' °C':'',c.w?'Wasser '+(WAT[c.w]||c.w):''].filter(x=>x).join(', ')]:[1,'Raum und Wasser aus'];
- const o=[0,1].filter(i=>gv[i]?gv[i].o:(b[i]||{}).o);
- return [heiz,o.length?[0,'offen: '+o.map(i=>(b[i]||{}).n||'Flasche '+(i+1)).join(', ')]:[1,'keine Flasche als offen markiert']]}
+ const o=gasOpen();
+ return [heiz,o.length?[0,'offen: '+o.map(i=>(b[i]||{}).n||'Flasche '+(i+1)).join(', ')+'. Antippen, wenn beide zu sind.']:[1,'keine Flasche als offen markiert']]}
 function chkBtn(f,n,c,p){return '<button class=sec aria-label="'+n+'" onclick="event.stopPropagation();'+f+'" style="flex:0 0 40px;width:40px;height:40px;min-width:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:'+c+'"><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round style="flex:none"><path d="'+p+'"/></svg></button>'}
 function chkRow(ok,t,sub,click,del){return '<div style="display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer" onclick="'+click+'"><span style="flex:0 0 28px;height:28px;border-radius:7px;border:2px solid '+(ok?'var(--ok)':'var(--mut)')+';background:'+(ok?'var(--ok)':'transparent')+';color:#fff;text-align:center;line-height:24px;font-size:20px;font-weight:700">'+(ok?'✓':'')+'</span>'+
  '<span style="flex:1;font-size:17px">'+he(t)+(sub?'<br><span class=mut>'+he(sub)+'</span>':'')+'</span>'+(del==null?'':(del?chkBtn('chkUp('+del+')','Nach oben','var(--fg)','M12 19V5M6 11l6-6l6 6'):'')+chkBtn('chkDel('+del+')','Löschen','#d32f2f','M6 6l12 12M18 6L6 18'))+'</div>'}
 function renderChk(){if($('ovF').style.display!='block')return;const f=chkFix(),l=S&&S.cl||[];
- let t=chkRow(f[0][0],'Heizung aus?',f[0][1],'chkAgain()')+chkRow(f[1][0],'Gasflasche zu?',f[1][1],'chkAgain()')+l.map((x,i)=>chkRow(ckd[x],x,'','chkTap('+i+')',cke?i:null)).join('');
+ let t=chkRow(f[0][0],'Heizung aus?',f[0][1],'chkAgain()')+chkRow(f[1][0],'Gasflaschen geschlossen?',f[1][1],'chkGas()')+l.map((x,i)=>chkRow(ckd[x],x,'','chkTap('+i+')',cke?i:null)).join('');
  const n=2+l.length-f[0][0]-f[1][0]-l.filter(x=>ckd[x]).length;
  t+='<p style="font-size:18px;font-weight:700;margin:14px 0 0;color:'+(n?'var(--warn)':'var(--ok)')+'">'+(n?'Noch offen: '+n:'Alles erledigt. Gute Fahrt!')+'</p>';if(t!==ckh){ckh=t;$('ckl').innerHTML=t}}
 function chkTap(i){const x=S.cl[i];ckd[x]=!ckd[x];renderChk()}
+// Abhaken setzt beide Flaschen auf geschlossen
+function chkGas(){if(!S)return;if(!gasOpen().length){chkAgain();return}$('ckm').textContent='';if(tx('v1=0;v2=0')===false){$('ckm').textContent='Nicht verbunden.';return}
+ gv[0]={o:0,ts:Date.now()};gv[1]={o:0,ts:Date.now()};gasSent();renderGas();renderChk()}
 function chkAgain(){cko=Date.now();renderChk();chkAsk()}
 function chkEd(){cke=!cke;$('cka').style.display=cke?'block':'none';$('ckb').textContent=cke?'Bearbeiten beenden':'Liste bearbeiten';$('ckm').textContent='';renderChk()}
 function chkAdd(){const e=$('ckt'),t=e.value.trim().replace(/\s+/g,' '),l=S&&S.cl||[];$('ckm').textContent='';if(!t||!S)return;
